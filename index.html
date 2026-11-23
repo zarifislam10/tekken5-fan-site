@@ -7,6 +7,7 @@
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Cinzel+Decorative:wght@400;700;900&family=MedievalSharp&display=swap');
 
+
     * {
       margin: 0;
       padding: 0;
@@ -274,7 +275,7 @@
       text-align: center;
       color: #cc0000;
       font-size: 1.2em;
-      margin: 25px 0;
+      margin: 120px 0 25px;
       letter-spacing: 8px;
       text-shadow: 0 0 8px rgba(200, 0, 0, 0.5);
     }
@@ -409,12 +410,13 @@
 
     .showcase-fire {
       position: absolute;
-      bottom: 0;
+      bottom: -22px;
       left: 2px;
       width: 80%;
       z-index: 1;
       opacity: 1;
       filter: brightness(1.4) saturate(1.2);
+      clip-path: inset(0 0 22px 0);
     }
 
     .fire-trail {
@@ -699,6 +701,24 @@
       margin-bottom: 30px;
     }
 
+    .scroll-reveal {
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    .scroll-reveal.visible {
+      opacity: 1;
+    }
+
+    .story-text .name {
+      opacity: 0;
+      transition: opacity 0.6s ease;
+    }
+
+    .story-text .name.visible {
+      opacity: 1;
+    }
+
     h1 {
       font-family: Impact, 'Arial Narrow', sans-serif;
       font-size: 1.8em;
@@ -764,6 +784,97 @@
       background: rgba(139, 0, 0, 0.05);
       font-style: italic;
       color: #999;
+    }
+
+    .story-text {
+      font-size: 0.95em;
+      line-height: 1.9;
+    }
+
+    .story-drop {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 4em;
+      float: left;
+      line-height: 0.7;
+      margin-right: 8px;
+      margin-top: 6px;
+      margin-bottom: -4px;
+      color: #cc0000;
+      text-shadow: 2px 2px 4px rgba(139, 0, 0, 0.4), 0 0 15px rgba(200, 0, 0, 0.2);
+    }
+
+    .story-text .name {
+      color: #e04040;
+    }
+
+    .story-centered {
+      clear: both;
+      text-align: center;
+    }
+
+    .story-centered p {
+      max-width: 100%;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .story-closing {
+      position: relative;
+      padding-bottom: 35vw;
+      margin-bottom: 0;
+    }
+
+    .story-closing .story-closing-art {
+      position: absolute;
+      bottom: -20px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 110%;
+      max-width: none;
+      z-index: 0;
+      pointer-events: none;
+      filter: url(#heat-haze);
+      animation: fireGlow 3s ease-in-out infinite;
+      -webkit-mask-image:
+        linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.4) 10%, rgba(0,0,0,0.9) 30%, rgba(0,0,0,0.9) 75%, transparent 97%),
+        linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);
+      -webkit-mask-composite: destination-in;
+      mask-image:
+        linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.4) 10%, rgba(0,0,0,0.9) 30%, rgba(0,0,0,0.9) 75%, transparent 97%),
+        linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);
+      mask-composite: intersect;
+    }
+
+    @keyframes fireGlow {
+      0%, 100% { filter: url(#heat-haze) brightness(1) saturate(1); }
+      30% { filter: url(#heat-haze) brightness(1.08) saturate(1.1); }
+      60% { filter: url(#heat-haze) brightness(0.95) saturate(1.05); }
+      80% { filter: url(#heat-haze) brightness(1.05) saturate(1.08); }
+    }
+
+    .story-closing .story-text,
+    .story-closing blockquote {
+      position: relative;
+      z-index: 1;
+    }
+
+    @media (max-width: 800px) {
+      .story-closing {
+        padding-bottom: 40vw;
+      }
+      .story-closing .story-closing-art {
+        width: 120%;
+        bottom: -10px;
+      }
+    }
+
+    @media (max-width: 500px) {
+      .story-closing {
+        padding-bottom: 35vw;
+      }
+      .story-closing .story-closing-art {
+        width: 120%;
+      }
     }
 
     .character-list {
@@ -916,14 +1027,21 @@
         flex-direction: column;
       }
       .sidebar {
-        width: 100%;
+        display: none;
       }
       #about {
         flex-direction: column;
       }
       .character-showcase {
         width: 100%;
-        max-width: 600px;
+        max-width: 100%;
+        flex-shrink: 1;
+      }
+      #about .about-text {
+        margin-left: 0;
+      }
+      #about .about-text p {
+        padding-left: 0;
       }
       .character-list {
         grid-template-columns: 1fr;
@@ -931,6 +1049,61 @@
       .site-title {
         font-size: 2em;
         letter-spacing: 4px;
+      }
+      .page-wrapper {
+        padding: 0 15px 20px;
+      }
+      .screenshot-carousel {
+        float: none;
+        margin: 20px auto;
+        width: 100%;
+      }
+      .carousel-panel {
+        width: 100%;
+      }
+      .carousel-stage {
+        width: 100%;
+        height: 220px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+      .carousel-frame {
+        position: absolute !important;
+        left: 50% !important;
+        top: 50% !important;
+        transform: translate(-50%, -50%) scale(0.85) !important;
+        width: 75% !important;
+        height: 180px !important;
+        opacity: 0.4 !important;
+        transition: transform 0.4s ease, opacity 0.4s ease, z-index 0s !important;
+      }
+      .carousel-frame.pos-main {
+        transform: translate(-50%, -50%) scale(1) !important;
+        opacity: 1 !important;
+        z-index: 5 !important;
+      }
+      .carousel-frame.pos-side {
+        transform: translate(-30%, -50%) scale(0.88) !important;
+        opacity: 0.5 !important;
+        z-index: 3 !important;
+      }
+      .carousel-frame.pos-small {
+        transform: translate(-70%, -50%) scale(0.88) !important;
+        opacity: 0.5 !important;
+        z-index: 3 !important;
+      }
+      .carousel-frame.pos-hidden-right,
+      .carousel-frame.pos-hidden-left {
+        transform: translate(-50%, -50%) scale(0.75) !important;
+        opacity: 0 !important;
+        z-index: 1 !important;
+      }
+      .expand-btn {
+        display: none;
+      }
+      .story-centered {
+        text-align: left;
       }
     }
   </style>
@@ -1063,21 +1236,37 @@
               </div>
             </div>
           </div>
-          <h1>The Story</h1>
-          <p>
-            So after Tekken 4, <b>Heihachi</b> gets jumped by a bunch of <b>Jack-4 robots</b> in the Hon-Maru temple. Huge explosion. Everyone thinks hes dead. <b>Kazuya</b> gets thrown off a cliff again (this family is insane) and then <b>Jinpachi Mishima</b> breaks free from under the temple. Hes Heihachis <i>father</i> and hes been locked up for decades.
-          </p>
-          <p>
-            Jinpachi got possessed by some <b>demonic force</b> and hes losing control so he starts the <i>King of Iron Fist Tournament 5</i> basically begging someone to come and stop him before he destroys everything. <b>Jin Kazama</b> enters to try and end the Mishima bloodline curse for good.
-          </p>
-          <blockquote>
+          <h1 class="scroll-reveal">The Story</h1>
+          <div class="story-closing">
+            <div class="story-text">
+              <p>
+                <span class="story-drop">T</span>he King of Iron Fist Tournament 4 has ended, and deep within the Hon-Maru temple, <span class="name">Heihachi</span> and <span class="name">Kazuya</span> have defeated <span class="name">Jin Kazama</span>. But before they can claim the Devil Gene from his body, something awakens. Jin transforms into <span class="name">Devil Jin</span>, hurls both of them through the temple walls, spreads his black wings, and disappears into the night sky.
+              </p>
+              <p>
+                Heihachi barely has time to stand. An army of Jack-4 robots, sent by G Corporation, storms the temple. Kazuya transforms into Devil and abandons his own father to die. Heihachi fights wave after wave alone, but the robots overwhelm him and self-destruct in a massive explosion that levels everything. The world believes Heihachi Mishima is dead.
+              </p>
+            </div>
+            <div class="story-text story-centered">
+              <p>
+                But the explosion awakens something far worse. Buried beneath Hon-Maru for fifty years, chained and forgotten by his own son, lies <span class="name">Jinpachi Mishima</span>. The blast shatters his chains. He rises from the rubble, but he is no longer the warrior he once was. A demonic entity has latched onto his soul during decades of captivity, slowly consuming him from the inside.
+              </p>
+              <p>
+                Feeling his mind slipping away, Jinpachi seizes the Mishima Zaibatsu and announces the King of Iron Fist Tournament 5. This is not a grab for power. It is a cry for help. He sends a message to every fighter he can reach, begging someone to stop him before the demon takes over and he destroys the world. Fighters answer the call. Kazuya returns for his empire. <span class="name">Asuka Kazama</span>, a schoolgirl from Osaka, enters after Feng Wei hospitalizes her father. And Heihachi, who survived the explosion, claws his way back from the shadows.
+              </p>
+              <p>
+                In the end, it is Jin who reaches Jinpachi. The old man is barely human now, engulfed by demonic energy, fire pouring from his hands. Jin defeats him, and as Jinpachi crumbles to dust, the old warrior smiles. He is finally free. Jin inherits the Zaibatsu, but there is no victory. The Devil Gene still lives inside him. The curse is not broken. The war is only beginning.
+              </p>
+            </div>
+            <img src="img/heihachi_sitting_at_temple.png" alt="Heihachi sitting at the temple" class="story-closing-art">
+          </div>
+          <blockquote style="margin-top: 50px; margin-bottom: 50px;">
             "I am Jinpachi Mishima. I need the help of a strong soul. If you are reading this, I am probably already a monster."
           </blockquote>
         </section>
 
-        <div class="divider">&diams; &diams; &diams;</div>
+        <div class="divider scroll-reveal">&diams; &diams; &diams;</div>
 
-        <section id="characters">
+        <section id="characters" class="scroll-reveal">
           <h1>My Mains</h1>
           <p>
             32 characters in this game. Here are the ones I rock with:
@@ -1113,7 +1302,7 @@
 
         <hr class="divider-line">
 
-        <section id="gameplay">
+        <section id="gameplay" class="scroll-reveal">
           <h1>Gameplay</h1>
           <p>
             They got rid of the weird uneven floors from Tekken 4 and brought back <em>flat stages</em>. The 4-button system stayed the same &mdash; <b>left punch, right punch, left kick, right kick</b> &mdash; but combos got way deeper.
@@ -1129,9 +1318,9 @@
           </ol>
         </section>
 
-        <div class="divider">&diams; &diams; &diams;</div>
+        <div class="divider scroll-reveal">&diams; &diams; &diams;</div>
 
-        <section id="soundtrack">
+        <section id="soundtrack" class="scroll-reveal">
           <h1>Soundtrack</h1>
           <p>
             One of the <b>hardest OSTs in gaming</b>. Electronic, rock, industrial, orchestral &mdash; every stage has a banger.
@@ -1149,7 +1338,7 @@
 
         <hr class="divider-line">
 
-        <section id="why">
+        <section id="why" class="scroll-reveal">
           <h1>Why Its the GOAT</h1>
           <p>
             This is the game that got me into fighting games. The way every hit has <i>weight</i> to it, the character depth, the style of the menus and cutscenes &mdash; nothing else comes close for me.
@@ -1167,7 +1356,7 @@
           <p><em>The King of Iron Fist Tournament never ends.</em></p>
         </div>
 
-        <section id="links">
+        <section id="links" class="scroll-reveal">
           <h1>Links</h1>
           <ul class="plain">
             <li><a href="https://en.wikipedia.org/wiki/Tekken_5">Tekken 5 on Wikipedia</a></li>
@@ -1380,6 +1569,45 @@
       scale: 1.02
     });
 
+    // Scroll reveal animations
+    (function() {
+      var reveals = document.querySelectorAll('.scroll-reveal');
+      var observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          } else {
+            entry.target.classList.remove('visible');
+          }
+        });
+      }, { threshold: 0.15 });
+      reveals.forEach(function(el) { observer.observe(el); });
+
+      var names = document.querySelectorAll('.story-text .name');
+      var nameObserver = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          } else {
+            entry.target.classList.remove('visible');
+          }
+        });
+      }, { threshold: 1.0 });
+      names.forEach(function(el, i) {
+        el.style.transitionDelay = (i * 0.15) + 's';
+        nameObserver.observe(el);
+      });
+    })();
+
   </script>
+
+  <svg style="position:absolute;width:0;height:0;" aria-hidden="true">
+    <filter id="heat-haze">
+      <feTurbulence type="fractalNoise" baseFrequency="0.015 0.08" numOctaves="3" seed="2">
+        <animate attributeName="seed" from="1" to="100" dur="8s" repeatCount="indefinite"/>
+      </feTurbulence>
+      <feDisplacementMap in="SourceGraphic" scale="6" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </svg>
 </body>
 </html>
