@@ -982,26 +982,6 @@
     }
     .story-passage.jinpachi-reveal.in-view { animation: storyFlicker 0.5s ease 1; }
 
-    /* Heihachi shot */
-    .story-heihachi {
-      margin: 4em auto 2em; text-align: center;
-      opacity: 0; transition: opacity 1.5s ease;
-    }
-    .story-heihachi.in-view { opacity: 1; }
-    .story-heihachi img {
-      width: min(100%, 800px); max-width: 100%;
-      display: block; margin: 0 auto;
-      filter: url(#heat-haze);
-      animation: fireGlow 3s ease-in-out infinite;
-      -webkit-mask-image:
-        linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.4) 8%, rgba(0,0,0,0.9) 22%, rgba(0,0,0,0.9) 78%, transparent 95%),
-        linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
-      -webkit-mask-composite: destination-in;
-      mask-image:
-        linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.4) 8%, rgba(0,0,0,0.9) 22%, rgba(0,0,0,0.9) 78%, transparent 95%),
-        linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
-      mask-composite: intersect;
-    }
     @keyframes fireGlow {
       0%,100% { filter: url(#heat-haze) brightness(1) saturate(1); }
       30% { filter: url(#heat-haze) brightness(1.08) saturate(1.1); }
@@ -1050,7 +1030,6 @@
       .story-passage, .story-quote {
         color: rgba(200,195,180,1) !important; transition: none !important;
       }
-      .story-heihachi { opacity: 1 !important; transition: none !important; }
       .raven-overlay { display: none !important; }
       .story-reading-bg, .story-edge-glow, .story-vignette { display: none; }
     }
@@ -1545,11 +1524,6 @@
 
                   <p class="story-quote story-centered">"I am Jinpachi Mishima. I need the help of a strong soul. If you are reading this, I am probably already a monster."</p>
 
-                  <div class="story-heihachi" id="storyHeihachi">
-                    <img src="img/story/heihachi.png" alt="Heihachi seated before the statue">
-                  </div>
-
-                  <div class="story-end-diamonds" style="text-align:center; color:rgba(200,195,180,0.6); font-size:1.2em; letter-spacing:12px; padding: 1em 0 0.5em;">&diams; &diams; &diams;</div>
 
                   <div class="story-end-spacer"></div>
                 </div>
@@ -1558,7 +1532,7 @@
           </div>
         </section>
 
-        <div class="divider scroll-reveal">&diams; &diams; &diams;</div>
+        <hr class="divider-line">
 
         <section id="characters" class="scroll-reveal">
           <h1>My Mains</h1>
@@ -1941,7 +1915,6 @@
       var ravenOverlay = document.getElementById('ravenOverlay');
       var ravenLine1 = document.getElementById('ravenLine1');
       var ravenLine2 = document.getElementById('ravenLine2');
-      var heihachi = document.getElementById('storyHeihachi');
       var stage = scroll ? scroll.querySelector('.story-stage') : null;
       var reduced = matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -1949,7 +1922,7 @@
 
       var fadeEls = track.querySelectorAll('.story-passage, .story-quote');
       var CANVAS_W = 1146, CANVAS_H = 1620, CANVAS_AR = CANVAS_W / CANVAS_H;
-      var SPEEDS = { sky: 0.02, moon: 0.06, roof: 0.14, rubble: 0.28 };
+      var SPEEDS = { sky: 0.02, moon: 0.06, roof: 0.14, rubble: 0.45 };
       var ravenDist = 0, moonDist = 0, trackTravel = 0, floorPanDist = 0;
       var pxRange = 0, baseTravel = 0;
 
@@ -2006,7 +1979,6 @@
           if (rubble) rubble.style.transform = 'none';
           track.style.transform  = 'none';
           fadeEls.forEach(function(e) { e.classList.add('in-view'); });
-          if (heihachi) heihachi.classList.add('in-view');
           if (ravenOverlay) ravenOverlay.style.opacity = '0';
           return;
         }
@@ -2144,9 +2116,10 @@
         }
 
         // Rubble: fastest parallax + subtle depth offset during floor pan
+        var rubbleOffset = -pxRange * 0.15; // start higher so it doesn't clip at bottom
         var rubbleParallax = pxDrive * SPEEDS.rubble * pxRange;
-        var rubbleDepth = floorP > 0 ? Math.sin(floorP * Math.PI) * 12 : 0; // slight offset, settles to 0
-        if (rubble) rubble.style.transform = 'translateY(' + (rubbleParallax + rubbleDepth) + 'px)';
+        var rubbleDepth = floorP > 0 ? Math.sin(floorP * Math.PI) * 18 : 0;
+        if (rubble) rubble.style.transform = 'translateY(' + (rubbleOffset + rubbleParallax + rubbleDepth) + 'px)';
 
         /* 6 — Atmosphere: dark → lighter (moon) → hold → darken (Heihachi) → lighten (floor) */
         var atmoOp;
@@ -2186,12 +2159,6 @@
           if (vis && el.querySelector('.name')) hasName = true;
         });
         if (edgeGlow) edgeGlow.classList.toggle('active', hasName);
-
-        /* 8 — Heihachi fade in */
-        if (heihachi) {
-          var hr = heihachi.getBoundingClientRect();
-          heihachi.classList.toggle('in-view', hr.top < rBot + 100);
-        }
       }
 
       /* ---- Init ---- */
