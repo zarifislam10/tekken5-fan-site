@@ -869,18 +869,44 @@
       left: 50%; top: 50%;
       transform: translate(-50%, -50%);
       font-family: 'Crimson Text', 'Georgia', serif;
-      font-weight: 400;
+      font-weight: 600;
       font-size: clamp(2rem, 5vw, 4rem);
       letter-spacing: 2px;
       color: #f0e6dc;
       text-align: center;
       white-space: nowrap;
       opacity: 0;
-      will-change: opacity;
+      will-change: opacity, clip-path;
+    }
+    /* Line 1: warm light flare behind, text starts reddish */
+    #ravenLine1 {
       text-shadow:
-        0 0 20px rgba(200,100,50,0.6),
-        0 0 60px rgba(180,60,20,0.3),
-        0 0 120px rgba(150,30,10,0.15);
+        0 0 6px rgba(255,220,200,0.4),
+        0 0 20px rgba(220,140,80,0.2);
+    }
+    #ravenLine1::before {
+      content: '';
+      position: absolute;
+      left: 50%; top: 50%;
+      transform: translate(-50%, -50%);
+      width: 120%; height: 60px;
+      background: radial-gradient(ellipse 100% 100%, rgba(255,180,100,0.25) 0%, rgba(200,80,30,0.08) 50%, transparent 80%);
+      pointer-events: none;
+      filter: blur(15px);
+    }
+    /* Line 2: bloom glow with orange radial haze */
+    #ravenLine2 {
+      will-change: opacity, text-shadow;
+    }
+    #ravenLine2::before {
+      content: '';
+      position: absolute;
+      left: 50%; top: 50%;
+      transform: translate(-50%, -50%);
+      width: 140%; height: 120px;
+      background: radial-gradient(ellipse 100% 100%, rgba(255,140,50,0.35) 0%, rgba(200,60,20,0.15) 40%, transparent 75%);
+      pointer-events: none;
+      filter: blur(25px);
     }
 
     /* Reader window */
@@ -1931,32 +1957,74 @@
 
         if (ravenOverlay) {
           // Smoke video loops continuously as background
-          // 0.00-0.15: line 1 fades in
-          // 0.15-0.35: line 1 holds
-          // 0.35-0.45: line 1 fades out
-          // 0.45-0.55: line 2 fades in
-          // 0.55-0.70: line 2 holds
+          // Line 1: letter-by-letter wipe reveal (like the video)
+          // Line 2: fade in with heavy glow bloom
+          // 0.00-0.25: line 1 wipes in letter by letter
+          // 0.25-0.38: line 1 holds fully visible
+          // 0.38-0.45: line 1 fades out
+          // 0.45-0.52: line 2 fades in with glow
+          // 0.52-0.70: line 2 holds
           // 0.70-0.80: line 2 fades out
           // 0.80-1.00: overlay dissolves to reveal temple
 
           var l1op = 0, l2op = 0, overlayOp = 1;
+          var wipeP = 0; // 0 = fully clipped, 1 = fully revealed
 
-          if (ravenP < 0.15) {
-            l1op = ravenP / 0.15;
-          } else if (ravenP < 0.35) {
+          // Line 1: wipe reveal, color shifts reddish -> white
+          if (ravenP < 0.05) {
+            l1op = 0; wipeP = 0;
+          } else if (ravenP < 0.25) {
             l1op = 1;
+            wipeP = (ravenP - 0.05) / 0.20;
+          } else if (ravenP < 0.38) {
+            l1op = 1; wipeP = 1;
           } else if (ravenP < 0.45) {
-            l1op = 1 - (ravenP - 0.35) / 0.10;
+            l1op = 1 - (ravenP - 0.38) / 0.07;
+            wipeP = 1;
           }
 
+          if (ravenLine1) {
+            ravenLine1.style.opacity = l1op;
+            // Wipe clip
+            if (wipeP < 1) {
+              ravenLine1.style.clipPath = 'inset(0 ' + ((1 - wipeP) * 100) + '% 0 0)';
+            } else {
+              ravenLine1.style.clipPath = 'none';
+            }
+            // Color: reddish at start -> warm white at full reveal
+            var r = Math.round(180 + wipeP * 60);
+            var g = Math.round(120 + wipeP * 110);
+            var b = Math.round(100 + wipeP * 120);
+            ravenLine1.style.color = 'rgb(' + r + ',' + g + ',' + b + ')';
+          }
+
+          // Line 2: fade in with bloom glow that dims
           if (ravenP < 0.45) {
             l2op = 0;
-          } else if (ravenP < 0.55) {
-            l2op = (ravenP - 0.45) / 0.10;
+          } else if (ravenP < 0.52) {
+            l2op = (ravenP - 0.45) / 0.07;
           } else if (ravenP < 0.70) {
             l2op = 1;
           } else if (ravenP < 0.80) {
             l2op = 1 - (ravenP - 0.70) / 0.10;
+          }
+
+          if (ravenLine2) {
+            ravenLine2.style.opacity = l2op;
+            // Glow blooms bright on appear (0.45-0.55), then dims to steady (0.55-0.65)
+            var glowIntensity = 1;
+            if (ravenP >= 0.45 && ravenP < 0.55) {
+              glowIntensity = 1.8; // peak bloom
+            } else if (ravenP >= 0.55 && ravenP < 0.65) {
+              glowIntensity = 1.8 - 0.8 * ((ravenP - 0.55) / 0.10); // dim down
+            }
+            var gi = glowIntensity;
+            ravenLine2.style.textShadow =
+              '0 0 ' + (8*gi) + 'px rgba(255,255,255,' + (0.9*gi) + '),' +
+              '0 0 ' + (20*gi) + 'px rgba(255,200,150,' + Math.min(1, 0.7*gi) + '),' +
+              '0 0 ' + (45*gi) + 'px rgba(255,150,60,' + Math.min(1, 0.5*gi) + '),' +
+              '0 0 ' + (80*gi) + 'px rgba(220,80,20,' + Math.min(1, 0.35*gi) + '),' +
+              '0 0 ' + (140*gi) + 'px rgba(180,30,10,' + Math.min(1, 0.2*gi) + ')';
           }
 
           if (ravenP < 0.80) {
@@ -1966,8 +2034,6 @@
           }
 
           ravenOverlay.style.opacity = overlayOp;
-          if (ravenLine1) ravenLine1.style.opacity = l1op;
-          if (ravenLine2) ravenLine2.style.opacity = l2op;
           ravenOverlay.style.display = ravenP >= 1 ? 'none' : '';
         }
 
