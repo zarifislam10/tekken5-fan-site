@@ -1521,10 +1521,10 @@
           <div class="about-text">
             <h1>About</h1>
             <p>
-              One of <b>Devil Jin's</b> black feathers drifts down, and I'm back in Bangladesh playing <b>Tekken 5</b> on the PS2. I remember wondering if <b>Heihachi</b> was really dead, but the part of the opening that stuck with me most was <b>Asuka</b> riding her bike across the rooftops. I wanted to pick her before I even knew how she fought. Before I got into DC Comics and superheroes, I had Tekken.
+              If you asked ten-year-old me what mattered most, the answer was <b>Tekken 5</b> and it wasn't close. I remember wondering if <b>Heihachi</b> was really dead, but the part of the opening that stuck with me most was <b>Asuka</b> riding her bike across the rooftops. I wanted to pick her before I even knew how she fought. Before I got into DC Comics and superheroes, I had Tekken.
             </p>
             <p>
-              Tekken 5 is my second-favorite game of all time, right behind <i>The Last of Us</i>. I miss how serious it felt, from the mystery around the <b>Mishima family</b> to the way <b>Devil Jin</b> looked in black leather and chains. I still put <b>"Sparking!"</b> on Spotify when I'm driving or studying. And judging by the chrome lettering and chains I picked for this page, the look of that game stuck with me just as much as the music did.
+              Directed by <b>Katsuhiro Harada</b> and developed by <b>Namco</b>, Tekken 5 is my second-favorite game of all time, right behind <i>The Last of Us</i>. <b>Dark Resurrection</b> later brought new characters and stages to PSP, giving it a second life. I still put <b>"Sparking!"</b> on Spotify when I'm driving. And judging by the chrome lettering and chains I picked for this page, the look of that game stuck with me just as much as the music did.
             </p>
           </div>
         </section>
@@ -1563,19 +1563,19 @@
               <div class="story-carousel-abs" id="storyCarousel">
                 <div class="carousel-stage" id="storyCarouselStage">
                   <div class="carousel-frame pos-main" tabindex="0" role="button" data-index="0">
-                    <img src="img/screenshots/screengrab1.jpg" alt="Feng vs Jin fight">
+                    <img src="img/prologues/jin-prologue.jpg" alt="Jin Kazama prologue">
                   </div>
                   <div class="carousel-frame pos-side" tabindex="0" role="button" data-index="1">
-                    <img src="img/screenshots/screengrab2.png" alt="Hwoarang vs Armor King">
+                    <img src="img/prologues/kazuya_prologue.webp" alt="Kazuya Mishima prologue">
                   </div>
                   <div class="carousel-frame pos-small" tabindex="0" role="button" data-index="2">
-                    <img src="img/screenshots/screengrab3.jpg" alt="Christie handstand kick vs Paul">
+                    <img src="img/prologues/heihachi-prologue.jpg" alt="Heihachi Mishima prologue">
                   </div>
                   <div class="carousel-frame pos-hidden-right" tabindex="-1" data-index="3">
-                    <img src="img/screenshots/screengrab4.jpg" alt="Paul Phoenix close-up">
+                    <img src="img/prologues/asuka-prologue.jpg" alt="Asuka Kazama prologue">
                   </div>
-                  <div class="carousel-frame pos-hidden-right" tabindex="-1" data-index="4">
-                    <img src="img/screenshots/screengrab5.jpg" alt="Asuka fighting stance">
+                  <div class="carousel-frame pos-hidden-left" tabindex="-1" data-index="4">
+                    <img src="img/prologues/devil-jin-prologue.jpg" alt="Devil Jin prologue">
                   </div>
                 </div>
               </div>
@@ -1999,20 +1999,86 @@
       });
     })();
 
-    // Story carousel — auto-rotation + click interaction
+    // Story carousel — cycles through all character prologues
     (function() {
+      var allPrologues = [
+        { src: 'img/prologues/jin-prologue.jpg', alt: 'Jin Kazama prologue' },
+        { src: 'img/prologues/kazuya_prologue.webp', alt: 'Kazuya Mishima prologue' },
+        { src: 'img/prologues/heihachi-prologue.jpg', alt: 'Heihachi Mishima prologue' },
+        { src: 'img/prologues/asuka-prologue.jpg', alt: 'Asuka Kazama prologue' },
+        { src: 'img/prologues/devil-jin-prologue.jpg', alt: 'Devil Jin prologue' },
+        { src: 'img/prologues/nina-prologue.jpg', alt: 'Nina Williams prologue' },
+        { src: 'img/prologues/hwoarang-prologue.png', alt: 'Hwoarang prologue' },
+        { src: 'img/prologues/steve-prologue.jpg', alt: 'Steve Fox prologue' },
+        { src: 'img/prologues/king-prologue.jpg', alt: 'King prologue' },
+        { src: 'img/prologues/paul-prologue.jpg', alt: 'Paul Phoenix prologue' },
+        { src: 'img/prologues/marshall-law-prologue.jpg', alt: 'Marshall Law prologue' },
+        { src: 'img/prologues/bryan-prologue.jpg', alt: 'Bryan Fury prologue' },
+        { src: 'img/prologues/christie-prologue.png', alt: 'Christie Monteiro prologue' },
+        { src: 'img/prologues/xiaoyu-prologue.jpg', alt: 'Ling Xiaoyu prologue' },
+        { src: 'img/prologues/feng-prologue.jpg', alt: 'Feng Wei prologue' },
+        { src: 'img/prologues/raven-prologue.jpg', alt: 'Raven prologue' },
+        { src: 'img/prologues/lee-prologue.jpg', alt: 'Lee Chaolan prologue' },
+        { src: 'img/prologues/julia-prologue.jpg', alt: 'Julia Chang prologue' },
+        { src: 'img/prologues/anna-williams-prologue.jpg', alt: 'Anna Williams prologue' },
+        { src: 'img/prologues/eddy-prologue.jpg', alt: 'Eddy Gordo prologue' },
+        { src: 'img/prologues/yoshimitsu-prologue.jpg', alt: 'Yoshimitsu prologue' },
+        { src: 'img/prologues/lei-wulong-prologue.jpg', alt: 'Lei Wulong prologue' },
+        { src: 'img/prologues/craig-marduk-prologue.jpg', alt: 'Craig Marduk prologue' },
+        { src: 'img/prologues/baek-doo-san-prologue.jpg', alt: 'Baek Doo San prologue' },
+        { src: 'img/prologues/wang-prologue.jpg', alt: 'Wang Jinrei prologue' },
+        { src: 'img/prologues/jack_prologue.webp', alt: 'Jack-5 prologue' },
+        { src: 'img/prologues/bruce-prologue.jpg', alt: 'Bruce Irvin prologue' },
+        { src: 'img/prologues/ganryu-prologue.jpg', alt: 'Ganryu prologue' },
+        { src: 'img/prologues/kuma-prologue.jpg', alt: 'Kuma prologue' },
+        { src: 'img/prologues/rogerjr-prologue.jpg', alt: 'Roger Jr. prologue' },
+        { src: 'img/prologues/mokujin-prologue.jpg', alt: 'Mokujin prologue' },
+        { src: 'img/prologues/jinpachi-prologue.jpg', alt: 'Jinpachi Mishima prologue' },
+        { src: 'img/prologues/jin2-prologue.jpg', alt: 'Jin Kazama prologue 2' }
+      ];
       var slots = ['pos-main', 'pos-side', 'pos-small', 'pos-hidden-right', 'pos-hidden-left'];
       var frames = Array.from(document.querySelectorAll('#storyCarouselStage .carousel-frame'));
       if (!frames.length) return;
+      var total = allPrologues.length;
+      var current = 0; // index of the "main" slot in allPrologues
       var order = [0, 1, 2, 3, 4];
+
+      function wrap(i) { return ((i % total) + total) % total; }
+
+      function loadImages() {
+        // main, side(next), small(prev), hidden-right(next+2), hidden-left(prev-2)
+        var mapping = [current, wrap(current + 1), wrap(current - 1), wrap(current + 2), wrap(current - 2)];
+        for (var i = 0; i < 5; i++) {
+          var img = frames[order[i]].querySelector('img');
+          var p = allPrologues[mapping[i]];
+          if (img.getAttribute('src') !== p.src) {
+            img.src = p.src;
+            img.alt = p.alt;
+          }
+        }
+      }
+
       function apply() {
         for (var i = 0; i < frames.length; i++) {
           frames[order[i]].className = 'carousel-frame ' + slots[i];
           frames[order[i]].tabIndex = i < 3 ? 0 : -1;
         }
       }
-      function next() { order = [order[1], order[3], order[0], order[4], order[2]]; apply(); }
-      function prev() { order = [order[2], order[0], order[4], order[1], order[3]]; apply(); }
+
+      function next() {
+        order = [order[1], order[3], order[0], order[4], order[2]];
+        current = wrap(current + 1);
+        apply();
+        loadImages();
+      }
+      function prev() {
+        order = [order[2], order[0], order[4], order[1], order[3]];
+        current = wrap(current - 1);
+        apply();
+        loadImages();
+      }
+
+      loadImages();
       var autoTimer = setInterval(next, 4000);
       function resetAuto() { clearInterval(autoTimer); autoTimer = setInterval(next, 4000); }
 
