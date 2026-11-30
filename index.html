@@ -817,8 +817,18 @@
       filter: brightness(0.35);
       will-change: transform, filter;
     }
-    #layer-rubble {
-      z-index: 3;
+    .story-rubble-wrapper {
+      position: absolute; top: 0;
+      pointer-events: none;
+      will-change: transform;
+      transform-origin: 50% 20%;
+      z-index: 8;
+    }
+    .story-rubble-wrapper img {
+      position: absolute; top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      will-change: transform;
     }
 
     /* Atmosphere overlay — between bg (sky+moon) and fg (roof+rubble) */
@@ -1536,6 +1546,8 @@
               <div class="story-parallax-fg" id="storyParallaxFg" aria-hidden="true">
                 <img src="img/story/02-moon.png?v=1795652677" alt="" id="honmaru-moon">
                 <img src="img/story/03-roof-and-hall.png?v=1795652677" alt="" id="layer-roof">
+              </div>
+              <div class="story-rubble-wrapper" id="storyRubbleWrapper" aria-hidden="true">
                 <img src="img/story/04-rubble.png?v=1795652677" alt="" id="layer-rubble">
               </div>
               <div class="story-vignette"></div>
@@ -2030,6 +2042,7 @@
       var moonEl = document.getElementById('honmaru-moon');
       var pxBg   = document.getElementById('storyParallaxBg');
       var pxFg   = document.getElementById('storyParallaxFg');
+      var pxRubW = document.getElementById('storyRubbleWrapper');
       var sky    = document.getElementById('layer-sky');
       var roof   = document.getElementById('layer-roof');
       var rubble = document.getElementById('layer-rubble');
@@ -2078,7 +2091,8 @@
         var minTravel = sh * 0.70;
         if (ch - sh < minTravel) { ch = sh + minTravel; cw = ch * CANVAS_AR; }
         var l = ((sw - cw) / 2) + 'px';
-        [pxBg, pxFg].forEach(function(el) {
+        [pxBg, pxFg, pxRubW].forEach(function(el) {
+          if (!el) return;
           el.style.width  = cw + 'px';
           el.style.height = ch + 'px';
           el.style.left   = l;
@@ -2104,6 +2118,7 @@
         if (reduced.matches) {
           pxBg.style.transform = 'none';
           pxFg.style.transform = 'none';
+          if (pxRubW) pxRubW.style.transform = 'none';
           moonEl.style.transform = 'none';
           if (sky) sky.style.transform = 'none';
           if (roof) roof.style.transform = 'none';
@@ -2228,6 +2243,7 @@
         var pxTransform = 'scale(' + zoom + ') translateY(' + (-baseY) + 'px)';
         pxBg.style.transform = pxTransform;
         pxFg.style.transform = pxTransform;
+        if (pxRubW) { pxRubW.style.transform = pxTransform; pxRubW.style.transformOrigin = '50% 20%'; }
         pxBg.style.transformOrigin = '50% 20%';
         pxFg.style.transformOrigin = '50% 20%';
 
