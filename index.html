@@ -982,6 +982,85 @@
     }
     .story-passage.jinpachi-reveal.in-view { animation: storyFlicker 0.5s ease 1; }
 
+    .story-jinpachi-letter {
+      margin: 6em auto;
+      padding: 3em 0;
+      max-width: 34ch;
+      opacity: 0;
+      transition: opacity 1.5s ease;
+      text-align: center;
+    }
+    .story-jinpachi-letter.in-view { opacity: 1; }
+    .jinpachi-symbol {
+      color: rgba(220,45,55,0.9);
+      font-size: 1.8em;
+      margin-bottom: 1em;
+      font-style: normal;
+      font-weight: 400;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.6);
+    }
+    .jinpachi-quote {
+      font-family: 'Crimson Text', 'Georgia', serif;
+      font-size: clamp(1.3rem, 3vw, 2rem);
+      line-height: 1.9;
+      color: rgba(230,220,210,0.92);
+      margin: 0;
+      text-align: center;
+      letter-spacing: 1px;
+      text-shadow: 0 2px 12px rgba(0,0,0,0.9);
+    }
+    .jinpachi-quote-first {
+      font-style: normal;
+      display: block;
+      margin-bottom: 0.3em;
+    }
+    .jinpachi-quote-rest {
+      font-style: italic;
+    }
+
+    /* Jinpachi eyes & wisps reveal layer */
+    .jinpachi-reveal-layer {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      z-index: 4;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .jinpachi-reveal-layer img {
+      position: absolute;
+      opacity: 0;
+    }
+    .jinpachi-eye-shadow {
+      position: absolute;
+      width: 35%;
+      height: 40%;
+      top: 36%;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(0,0,0,0.4) 0%, rgba(0,0,0,0.15) 30%, transparent 60%);
+      opacity: 0;
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+    }
+    #eyeShadowLeft { left: 25%; }
+    #eyeShadowRight { left: 75%; }
+    #jinpachiEyeLeft, #jinpachiEyeRight {
+      width: 10%;
+      top: 36%;
+      height: auto;
+      transform: translate(-50%, -50%) scale(1);
+      filter: drop-shadow(0 0 12px rgba(255,180,40,0.6))
+              drop-shadow(0 0 35px rgba(255,140,20,0.3))
+              drop-shadow(0 0 70px rgba(200,80,0,0.15));
+      transition: transform 0.8s ease, filter 0.8s ease;
+    }
+    #jinpachiEyeLeft { left: 25%; }
+    #jinpachiEyeRight { left: 75%; }
+    @media (max-width: 900px) {
+      #jinpachiEyeLeft { left: 10%; }
+      #jinpachiEyeRight { left: 90%; }
+    }
+
     @keyframes fireGlow {
       0%,100% { filter: url(#heat-haze) brightness(1) saturate(1); }
       30% { filter: url(#heat-haze) brightness(1.08) saturate(1.1); }
@@ -1019,6 +1098,7 @@
       .story-parallax-bg, .story-parallax-fg { position: relative !important; width: 100% !important; height: auto !important;
         left: auto !important; transform: none !important; aspect-ratio: 1146/1620; }
       .story-parallax-fg { display: none; }
+      .jinpachi-reveal-layer { display: none; }
       .story-parallax-bg img, .story-parallax-fg img { position: absolute; transform: none !important; filter: none !important; }
       .story-atmosphere { -webkit-mask-image: none; mask-image: none; }
       .story-reader {
@@ -1480,6 +1560,13 @@
                 </div>
               </div>
 
+              <div class="jinpachi-reveal-layer" id="jinpachiRevealLayer" aria-hidden="true">
+                <div class="jinpachi-eye-shadow" id="eyeShadowLeft"></div>
+                <div class="jinpachi-eye-shadow" id="eyeShadowRight"></div>
+                <img src="img/story/jinpachi-eye-left.png" alt="" id="jinpachiEyeLeft">
+                <img src="img/story/jinpachi-eye-right.png" alt="" id="jinpachiEyeRight">
+              </div>
+
               <div class="story-reader">
                 <div class="story-track" id="storyTrack">
                   <div class="story-passage story-centered">The King of Iron Fist Tournament 4 has ended, and deep within the Hon-Maru temple, <span class="name">Heihachi</span> and <span class="name">Kazuya</span> have defeated <span class="name">Jin Kazama</span>.</div>
@@ -1488,11 +1575,17 @@
 
                   <div class="story-passage"><span class="name">Jin</span> transforms into <span class="name">Devil Jin</span>, hurls both of them through the temple walls, spreads his black wings, and disappears into the night sky.</div>
 
-                  <div class="story-passage">Heihachi barely has time to stand. An army of Jack-4 robots, sent by G Corporation, storms the temple.</div>
+                  <div class="story-passage">Heihachi barely has time to stand. G Corporation helicopters descend on Hon-Maru, dropping pods of <span class="name">Jack-4</span> robots programmed to kill them both.</div>
 
-                  <div class="story-passage">Kazuya transforms into Devil and abandons his own father to die.</div>
+                  <div class="story-passage">For a brief moment, father and son fight side by side. <span class="name">Heihachi</span> and <span class="name">Kazuya</span>, back to back, tearing through wave after wave of machines.</div>
 
-                  <div class="story-passage">Heihachi fights wave after wave alone, but the robots overwhelm him and self-destruct in a massive explosion that levels everything.</div>
+                  <div class="story-passage story-centered">It is the only time you ever see them work together. And it doesn't last.</div>
+
+                  <div class="story-passage"><span class="name">Kazuya</span> grabs his father and throws him into the swarm. The robots pin Heihachi down. One opens its head to reveal a bomb. Kazuya transforms into Devil and flies away without looking back.</div>
+
+                  <div class="story-passage">The explosion levels Hon-Maru. Miles away, a man in black raises his hand to his ear.</div>
+
+                  <div class="story-passage story-centered">The world believes Heihachi Mishima is dead.</div>
 
                   <div class="story-passage story-centered">But the explosion awakens something far worse.</div>
 
@@ -1508,9 +1601,28 @@
 
                   <div class="story-passage story-centered">He sends a message to every fighter he can reach, begging someone to stop him before the demon takes over and he destroys the world.</div>
 
-                  <div class="story-passage story-centered">Fighters answer the call. Kazuya returns for his empire. <span class="name">Asuka Kazama</span>, a schoolgirl from Osaka, enters after Feng Wei hospitalizes her father.</div>
+                  <div class="story-passage story-centered">When I first played through his story mode, I didn't expect to feel sorry for the final boss. But Jinpachi isn't evil. He's a grandfather who ran out of time.</div>
 
-                  <div class="story-passage story-centered">And Heihachi, who survived the explosion, claws his way back from the shadows.</div>
+                  <div class="story-jinpachi-letter" id="jinpachiQuote">
+                    <div class="jinpachi-symbol">鬼</div>
+                    <p class="jinpachi-quote"><span class="jinpachi-quote-first">"I am Jinpachi Mishima.</span> <span class="jinpachi-quote-rest">I need the help of a strong soul. If you are reading this, I am probably already a monster."</span></p>
+                  </div>
+
+                  <div class="story-passage story-centered">Fighters answer the call.</div>
+
+                  <div class="story-passage story-centered"><span class="name">Kazuya</span> returns, not to save anyone, but to reclaim the empire he believes is his.</div>
+
+                  <div class="story-passage story-centered"><span class="name">Heihachi</span>, who survived the explosion, drags himself out of the wreckage. He doesn't know who started this tournament, but he's going to break their neck.</div>
+
+                  <div class="story-passage story-centered"><span class="name">Hwoarang</span> finishes his military service and enters for one reason: to settle his rivalry with <span class="name">Jin</span>. No politics. No Devil Gene. Just unfinished business.</div>
+
+                  <div class="story-passage story-centered"><span class="name">Asuka Kazama</span>, a high school girl from Osaka, enters after <span class="name">Feng Wei</span> hospitalizes her father. She doesn't care about the Mishima bloodline. She just wants to fight the man who hurt her family.</div>
+
+                  <div class="story-passage story-centered"><span class="name">Ling Xiaoyu</span> enters to save <span class="name">Jin</span>. Not to fight him. She wants to undo the Mishima curse entirely, convinced that if she could change the past, none of this would have happened.</div>
+
+                  <div class="story-passage story-centered">And <span class="name">Wang Jinrei</span>, Jinpachi's oldest friend, receives a message from a man he thought died decades ago. He enters the tournament not to fight, but to find him.</div>
+
+                  <div class="story-passage story-centered">Every fighter has a reason to be there. Most of them have nothing to do with the Mishima bloodline. That's what made this game feel different.</div>
 
                   <div class="story-passage story-centered">In the end, it is <span class="name">Jin</span> who reaches Jinpachi.</div>
 
@@ -1518,11 +1630,14 @@
 
                   <div class="story-passage story-warm story-centered">Jin defeats him, and as Jinpachi crumbles to dust, the old warrior smiles. He is finally free.</div>
 
+                  <div class="story-passage story-warm story-centered">Jin carries the Devil Gene from his father, but it's his mother's blood that keeps him from losing himself completely. <span class="name">Jun Kazama</span> is gone, but she's the reason he's still fighting it.</div>
+
                   <div class="story-passage story-warm story-centered">Jin inherits the Zaibatsu, but there is no victory. The Devil Gene still lives inside him. The curse is not broken.</div>
+
+                  <div class="story-passage story-warm story-centered">Four generations of Mishima men. Each one chained, betrayed, or consumed by the ones who came before them. Jinpachi by Heihachi. Heihachi by Kazuya. Kazuya by Jin. And now Jin carries all of it.</div>
 
                   <div class="story-passage story-warm story-centered">The war is only beginning.</div>
 
-                  <p class="story-quote story-centered">"I am Jinpachi Mishima. I need the help of a strong soul. If you are reading this, I am probably already a monster."</p>
 
 
                   <div class="story-end-spacer"></div>
@@ -1780,6 +1895,7 @@
       burnRight.style.transformOrigin = 'bottom right';
     });
 
+
     // Screenshot Carousel
     (function() {
       var slots = ['pos-main', 'pos-side', 'pos-small', 'pos-hidden-right', 'pos-hidden-left'];
@@ -1916,11 +2032,16 @@
       var ravenLine1 = document.getElementById('ravenLine1');
       var ravenLine2 = document.getElementById('ravenLine2');
       var stage = scroll ? scroll.querySelector('.story-stage') : null;
+      var jinpachiEyeL = document.getElementById('jinpachiEyeLeft');
+      var jinpachiEyeR = document.getElementById('jinpachiEyeRight');
+      var eyeShadowL = document.getElementById('eyeShadowLeft');
+      var eyeShadowR = document.getElementById('eyeShadowRight');
+      var jinpachiQuote = document.getElementById('jinpachiQuote');
       var reduced = matchMedia('(prefers-reduced-motion: reduce)');
 
       if (!scroll || !track || !moonEl || !reader || !pxBg || !pxFg || !stage) return;
 
-      var fadeEls = track.querySelectorAll('.story-passage, .story-quote');
+      var fadeEls = track.querySelectorAll('.story-passage, .story-quote, .story-jinpachi-letter');
       var CANVAS_W = 1146, CANVAS_H = 1620, CANVAS_AR = CANVAS_W / CANVAS_H;
       var SPEEDS = { sky: 0.02, moon: 0.06, roof: 0.14, rubble: 0.45 };
       var ravenDist = 0, moonDist = 0, trackTravel = 0, floorPanDist = 0;
@@ -1980,6 +2101,8 @@
           track.style.transform  = 'none';
           fadeEls.forEach(function(e) { e.classList.add('in-view'); });
           if (ravenOverlay) ravenOverlay.style.opacity = '0';
+          if (jinpachiEyeL) jinpachiEyeL.style.opacity = '0';
+          if (jinpachiEyeR) jinpachiEyeR.style.opacity = '0';
           return;
         }
         var rect = scroll.getBoundingClientRect();
@@ -2159,6 +2282,43 @@
           if (vis && el.querySelector('.name')) hasName = true;
         });
         if (edgeGlow) edgeGlow.classList.toggle('active', hasName);
+
+        /* 9 — Jinpachi eyes & wisps scroll reveal */
+        if (jinpachiQuote && jinpachiEyeL && jinpachiEyeR) {
+          var readerCenter = rr.top + rr.height * 0.5;
+          var qr = jinpachiQuote.getBoundingClientRect();
+          var dist = (qr.top + qr.height * 0.5 - readerCenter) / rr.height;
+
+          var eyesOp = 0;
+
+          // Eyes: fade in when "already a monster" reaches center
+          if (dist < 0.1 && dist > -0.4) {
+            if (dist > -0.05) {
+              eyesOp = 0.8 * ((0.1 - dist) / 0.15);
+            } else if (dist > -0.25) {
+              eyesOp = 0.8;
+            } else {
+              eyesOp = 0.8 * ((dist + 0.4) / 0.15);
+            }
+          }
+
+          var eo = Math.max(0, Math.min(0.8, eyesOp));
+          jinpachiEyeL.style.opacity = eo;
+          jinpachiEyeR.style.opacity = eo;
+          // Scale up slightly and intensify glow as eyes brighten
+          var sc = 1 + eo * 0.15;
+          var gl = 12 + eo * 20;
+          var gl2 = 35 + eo * 30;
+          var glowFilter = 'drop-shadow(0 0 ' + gl + 'px rgba(255,180,40,' + (0.6 + eo * 0.3) + ')) ' +
+                           'drop-shadow(0 0 ' + gl2 + 'px rgba(255,140,20,' + (0.3 + eo * 0.2) + ')) ' +
+                           'drop-shadow(0 0 70px rgba(200,80,0,' + (0.15 + eo * 0.15) + '))';
+          jinpachiEyeL.style.transform = 'translate(-50%,-50%) scale(' + sc + ')';
+          jinpachiEyeR.style.transform = 'translate(-50%,-50%) scale(' + sc + ')';
+          jinpachiEyeL.style.filter = glowFilter;
+          jinpachiEyeR.style.filter = glowFilter;
+          if (eyeShadowL) eyeShadowL.style.opacity = eo;
+          if (eyeShadowR) eyeShadowR.style.opacity = eo;
+        }
       }
 
       /* ---- Init ---- */
