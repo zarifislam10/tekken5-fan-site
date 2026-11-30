@@ -504,6 +504,28 @@
       display: block;
     }
 
+    #storyCarouselStage .prologue-name {
+      position: absolute;
+      bottom: 6px; right: 0;
+      padding: 0.4em 0.7em 0.35em 1.4em;
+      background: linear-gradient(to right, transparent, rgba(120,15,15,0.55) 40%, rgba(80,5,5,0.7));
+      font-family: 'Oswald', 'Arial Narrow', sans-serif;
+      font-size: clamp(0.5rem, 1.2vw, 0.72rem);
+      font-weight: 500;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(230,220,210,0.92);
+      text-shadow: 0 1px 4px rgba(0,0,0,0.9);
+      text-align: right;
+      pointer-events: none;
+      z-index: 2;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    #storyCarouselStage .carousel-frame:hover .prologue-name {
+      opacity: 1;
+    }
+
     .carousel-frame .expand-btn {
       position: absolute;
       top: 5px;
@@ -1564,18 +1586,23 @@
                 <div class="carousel-stage" id="storyCarouselStage">
                   <div class="carousel-frame pos-main" tabindex="0" role="button" data-index="0">
                     <img src="img/prologues/jin-prologue.jpg" alt="Jin Kazama prologue">
+                    <span class="prologue-name">Jin Kazama</span>
                   </div>
                   <div class="carousel-frame pos-side" tabindex="0" role="button" data-index="1">
                     <img src="img/prologues/kazuya_prologue.webp" alt="Kazuya Mishima prologue">
+                    <span class="prologue-name">Kazuya Mishima</span>
                   </div>
                   <div class="carousel-frame pos-small" tabindex="0" role="button" data-index="2">
                     <img src="img/prologues/heihachi-prologue.jpg" alt="Heihachi Mishima prologue">
+                    <span class="prologue-name">Heihachi Mishima</span>
                   </div>
                   <div class="carousel-frame pos-hidden-right" tabindex="-1" data-index="3">
                     <img src="img/prologues/asuka-prologue.jpg" alt="Asuka Kazama prologue">
+                    <span class="prologue-name">Asuka Kazama</span>
                   </div>
                   <div class="carousel-frame pos-hidden-left" tabindex="-1" data-index="4">
                     <img src="img/prologues/devil-jin-prologue.jpg" alt="Devil Jin prologue">
+                    <span class="prologue-name">Devil Jin</span>
                   </div>
                 </div>
               </div>
@@ -2002,39 +2029,39 @@
     // Story carousel — cycles through all character prologues
     (function() {
       var allPrologues = [
-        { src: 'img/prologues/jin-prologue.jpg', alt: 'Jin Kazama prologue' },
-        { src: 'img/prologues/kazuya_prologue.webp', alt: 'Kazuya Mishima prologue' },
-        { src: 'img/prologues/heihachi-prologue.jpg', alt: 'Heihachi Mishima prologue' },
-        { src: 'img/prologues/asuka-prologue.jpg', alt: 'Asuka Kazama prologue' },
-        { src: 'img/prologues/devil-jin-prologue.jpg', alt: 'Devil Jin prologue' },
-        { src: 'img/prologues/nina-prologue.jpg', alt: 'Nina Williams prologue' },
-        { src: 'img/prologues/hwoarang-prologue.png', alt: 'Hwoarang prologue' },
-        { src: 'img/prologues/steve-prologue.jpg', alt: 'Steve Fox prologue' },
-        { src: 'img/prologues/king-prologue.jpg', alt: 'King prologue' },
-        { src: 'img/prologues/paul-prologue.jpg', alt: 'Paul Phoenix prologue' },
-        { src: 'img/prologues/marshall-law-prologue.jpg', alt: 'Marshall Law prologue' },
-        { src: 'img/prologues/bryan-prologue.jpg', alt: 'Bryan Fury prologue' },
-        { src: 'img/prologues/christie-prologue.png', alt: 'Christie Monteiro prologue' },
-        { src: 'img/prologues/xiaoyu-prologue.jpg', alt: 'Ling Xiaoyu prologue' },
-        { src: 'img/prologues/feng-prologue.jpg', alt: 'Feng Wei prologue' },
-        { src: 'img/prologues/raven-prologue.jpg', alt: 'Raven prologue' },
-        { src: 'img/prologues/lee-prologue.jpg', alt: 'Lee Chaolan prologue' },
-        { src: 'img/prologues/julia-prologue.jpg', alt: 'Julia Chang prologue' },
-        { src: 'img/prologues/anna-williams-prologue.jpg', alt: 'Anna Williams prologue' },
-        { src: 'img/prologues/eddy-prologue.jpg', alt: 'Eddy Gordo prologue' },
-        { src: 'img/prologues/yoshimitsu-prologue.jpg', alt: 'Yoshimitsu prologue' },
-        { src: 'img/prologues/lei-wulong-prologue.jpg', alt: 'Lei Wulong prologue' },
-        { src: 'img/prologues/craig-marduk-prologue.jpg', alt: 'Craig Marduk prologue' },
-        { src: 'img/prologues/baek-doo-san-prologue.jpg', alt: 'Baek Doo San prologue' },
-        { src: 'img/prologues/wang-prologue.jpg', alt: 'Wang Jinrei prologue' },
-        { src: 'img/prologues/jack_prologue.webp', alt: 'Jack-5 prologue' },
-        { src: 'img/prologues/bruce-prologue.jpg', alt: 'Bruce Irvin prologue' },
-        { src: 'img/prologues/ganryu-prologue.jpg', alt: 'Ganryu prologue' },
-        { src: 'img/prologues/kuma-prologue.jpg', alt: 'Kuma prologue' },
-        { src: 'img/prologues/rogerjr-prologue.jpg', alt: 'Roger Jr. prologue' },
-        { src: 'img/prologues/mokujin-prologue.jpg', alt: 'Mokujin prologue' },
-        { src: 'img/prologues/jinpachi-prologue.jpg', alt: 'Jinpachi Mishima prologue' },
-        { src: 'img/prologues/jin2-prologue.jpg', alt: 'Jin Kazama prologue 2' }
+        { src: 'img/prologues/jin-prologue.jpg', alt: 'Jin Kazama prologue', name: 'Jin Kazama' },
+        { src: 'img/prologues/kazuya_prologue.webp', alt: 'Kazuya Mishima prologue', name: 'Kazuya Mishima' },
+        { src: 'img/prologues/heihachi-prologue.jpg', alt: 'Heihachi Mishima prologue', name: 'Heihachi Mishima' },
+        { src: 'img/prologues/asuka-prologue.jpg', alt: 'Asuka Kazama prologue', name: 'Asuka Kazama' },
+        { src: 'img/prologues/devil-jin-prologue.jpg', alt: 'Devil Jin prologue', name: 'Devil Jin' },
+        { src: 'img/prologues/nina-prologue.jpg', alt: 'Nina Williams prologue', name: 'Nina Williams' },
+        { src: 'img/prologues/hwoarang-prologue.png', alt: 'Hwoarang prologue', name: 'Hwoarang' },
+        { src: 'img/prologues/steve-prologue.jpg', alt: 'Steve Fox prologue', name: 'Steve Fox' },
+        { src: 'img/prologues/king-prologue.jpg', alt: 'King prologue', name: 'King' },
+        { src: 'img/prologues/paul-prologue.jpg', alt: 'Paul Phoenix prologue', name: 'Paul Phoenix' },
+        { src: 'img/prologues/marshall-law-prologue.jpg', alt: 'Marshall Law prologue', name: 'Marshall Law' },
+        { src: 'img/prologues/bryan-prologue.jpg', alt: 'Bryan Fury prologue', name: 'Bryan Fury' },
+        { src: 'img/prologues/christie-prologue.png', alt: 'Christie Monteiro prologue', name: 'Christie Monteiro' },
+        { src: 'img/prologues/xiaoyu-prologue.jpg', alt: 'Ling Xiaoyu prologue', name: 'Ling Xiaoyu' },
+        { src: 'img/prologues/feng-prologue.jpg', alt: 'Feng Wei prologue', name: 'Feng Wei' },
+        { src: 'img/prologues/raven-prologue.jpg', alt: 'Raven prologue', name: 'Raven' },
+        { src: 'img/prologues/lee-prologue.jpg', alt: 'Lee Chaolan prologue', name: 'Lee Chaolan' },
+        { src: 'img/prologues/julia-prologue.jpg', alt: 'Julia Chang prologue', name: 'Julia Chang' },
+        { src: 'img/prologues/anna-williams-prologue.jpg', alt: 'Anna Williams prologue', name: 'Anna Williams' },
+        { src: 'img/prologues/eddy-prologue.jpg', alt: 'Eddy Gordo prologue', name: 'Eddy Gordo' },
+        { src: 'img/prologues/yoshimitsu-prologue.jpg', alt: 'Yoshimitsu prologue', name: 'Yoshimitsu' },
+        { src: 'img/prologues/lei-wulong-prologue.jpg', alt: 'Lei Wulong prologue', name: 'Lei Wulong' },
+        { src: 'img/prologues/craig-marduk-prologue.jpg', alt: 'Craig Marduk prologue', name: 'Craig Marduk' },
+        { src: 'img/prologues/baek-doo-san-prologue.jpg', alt: 'Baek Doo San prologue', name: 'Baek Doo San' },
+        { src: 'img/prologues/wang-prologue.jpg', alt: 'Wang Jinrei prologue', name: 'Wang Jinrei' },
+        { src: 'img/prologues/jack_prologue.webp', alt: 'Jack-5 prologue', name: 'Jack-5' },
+        { src: 'img/prologues/bruce-prologue.jpg', alt: 'Bruce Irvin prologue', name: 'Bruce Irvin' },
+        { src: 'img/prologues/ganryu-prologue.jpg', alt: 'Ganryu prologue', name: 'Ganryu' },
+        { src: 'img/prologues/kuma-prologue.jpg', alt: 'Kuma prologue', name: 'Kuma' },
+        { src: 'img/prologues/rogerjr-prologue.jpg', alt: 'Roger Jr. prologue', name: 'Roger Jr.' },
+        { src: 'img/prologues/mokujin-prologue.jpg', alt: 'Mokujin prologue', name: 'Mokujin' },
+        { src: 'img/prologues/jinpachi-prologue.jpg', alt: 'Jinpachi Mishima prologue', name: 'Jinpachi Mishima' },
+        { src: 'img/prologues/jin2-prologue.jpg', alt: 'Jin Kazama prologue 2', name: 'Jin Kazama' }
       ];
       var slots = ['pos-main', 'pos-side', 'pos-small', 'pos-hidden-right', 'pos-hidden-left'];
       var frames = Array.from(document.querySelectorAll('#storyCarouselStage .carousel-frame'));
@@ -2049,12 +2076,15 @@
         // main, side(next), small(prev), hidden-right(next+2), hidden-left(prev-2)
         var mapping = [current, wrap(current + 1), wrap(current - 1), wrap(current + 2), wrap(current - 2)];
         for (var i = 0; i < 5; i++) {
-          var img = frames[order[i]].querySelector('img');
+          var frame = frames[order[i]];
+          var img = frame.querySelector('img');
+          var label = frame.querySelector('.prologue-name');
           var p = allPrologues[mapping[i]];
           if (img.getAttribute('src') !== p.src) {
             img.src = p.src;
             img.alt = p.alt;
           }
+          if (label) label.textContent = p.name;
         }
       }
 
