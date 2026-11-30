@@ -1044,6 +1044,14 @@
     }
     #eyeShadowLeft { left: 25%; }
     #eyeShadowRight { left: 75%; }
+    .jinpachi-vignette {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      opacity: 0;
+      pointer-events: none;
+      background: rgba(10,0,18,0.45);
+    }
     #jinpachiEyeLeft, #jinpachiEyeRight {
       width: 10%;
       top: 36%;
@@ -1561,6 +1569,7 @@
               </div>
 
               <div class="jinpachi-reveal-layer" id="jinpachiRevealLayer" aria-hidden="true">
+                <div class="jinpachi-vignette" id="jinpachiVignette"></div>
                 <div class="jinpachi-eye-shadow" id="eyeShadowLeft"></div>
                 <div class="jinpachi-eye-shadow" id="eyeShadowRight"></div>
                 <img src="img/story/jinpachi-eye-left.png" alt="" id="jinpachiEyeLeft">
@@ -2036,6 +2045,7 @@
       var jinpachiEyeR = document.getElementById('jinpachiEyeRight');
       var eyeShadowL = document.getElementById('eyeShadowLeft');
       var eyeShadowR = document.getElementById('eyeShadowRight');
+      var jinpachiVig = document.getElementById('jinpachiVignette');
       var jinpachiQuote = document.getElementById('jinpachiQuote');
       var reduced = matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -2318,6 +2328,7 @@
           jinpachiEyeR.style.filter = glowFilter;
           if (eyeShadowL) eyeShadowL.style.opacity = eo;
           if (eyeShadowR) eyeShadowR.style.opacity = eo;
+          if (jinpachiVig) jinpachiVig.style.opacity = eo;
         }
       }
 
