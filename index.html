@@ -1223,9 +1223,11 @@
       top: 36%;
       height: auto;
       transform: translate(-50%, -50%) scale(1);
-      filter: drop-shadow(0 0 12px rgba(255,180,40,0.6))
-              drop-shadow(0 0 35px rgba(255,140,20,0.3))
-              drop-shadow(0 0 70px rgba(200,80,0,0.15));
+      filter: brightness(1.1) sepia(0.3) saturate(2.5) hue-rotate(-10deg)
+              drop-shadow(0 0 6px rgba(255,235,0,0.5))
+              drop-shadow(0 0 18px rgba(255,220,0,0.25))
+              drop-shadow(0 0 35px rgba(255,160,20,0.2))
+              drop-shadow(0 0 65px rgba(220,100,0,0.12));
       transition: transform 0.8s ease, filter 0.8s ease;
     }
     #jinpachiEyeLeft { left: 25%; }
@@ -1746,8 +1748,8 @@
                 <div class="jinpachi-vignette" id="jinpachiVignette"></div>
                 <div class="jinpachi-eye-shadow" id="eyeShadowLeft"></div>
                 <div class="jinpachi-eye-shadow" id="eyeShadowRight"></div>
-                <img src="img/story/jinpachi-eye-left.png" alt="" id="jinpachiEyeLeft">
-                <img src="img/story/jinpachi-eye-right.png" alt="" id="jinpachiEyeRight">
+                <img src="img/story/jinpachi-eye-left.webp" alt="" id="jinpachiEyeLeft">
+                <img src="img/story/jinpachi-eye-right.webp" alt="" id="jinpachiEyeRight">
               </div>
 
               <div class="story-reader">
@@ -2564,11 +2566,14 @@
           jinpachiEyeR.style.opacity = eo;
           // Scale up slightly and intensify glow as eyes brighten
           var sc = 1 + eo * 0.15;
-          var gl = 12 + eo * 20;
-          var gl2 = 35 + eo * 30;
-          var glowFilter = 'drop-shadow(0 0 ' + gl + 'px rgba(255,180,40,' + (0.6 + eo * 0.3) + ')) ' +
-                           'drop-shadow(0 0 ' + gl2 + 'px rgba(255,140,20,' + (0.3 + eo * 0.2) + ')) ' +
-                           'drop-shadow(0 0 70px rgba(200,80,0,' + (0.15 + eo * 0.15) + '))';
+          var gl = 10 + eo * 25;
+          var gl2 = 25 + eo * 50;
+          var gl3 = 50 + eo * 90;
+          var glowFilter = 'brightness(' + (1.05 + eo * 0.2) + ') sepia(0.3) saturate(2.5) hue-rotate(-10deg) ' +
+                           'drop-shadow(0 0 6px rgba(255,235,0,' + (0.35 + eo * 0.2) + ')) ' +
+                           'drop-shadow(0 0 ' + gl + 'px rgba(255,220,0,' + (0.2 + eo * 0.15) + ')) ' +
+                           'drop-shadow(0 0 ' + gl2 + 'px rgba(255,160,20,' + (0.12 + eo * 0.15) + ')) ' +
+                           'drop-shadow(0 0 ' + gl3 + 'px rgba(220,100,0,' + (0.03 + eo * 0.1) + '))';
           jinpachiEyeL.style.transform = 'translate(-50%,-50%) scale(' + sc + ')';
           jinpachiEyeR.style.transform = 'translate(-50%,-50%) scale(' + sc + ')';
           jinpachiEyeL.style.filter = glowFilter;
