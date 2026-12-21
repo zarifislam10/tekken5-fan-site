@@ -287,32 +287,6 @@
       margin: 0 0 20px 0;
     }
 
-    nav {
-      text-align: center;
-      padding: 12px 0;
-      margin-left: -40px;
-      margin-right: -40px;
-      background: linear-gradient(180deg, #0d0d0d, #111, #0d0d0d);
-      border-top: 1px solid #2a2a2a;
-      border-bottom: 2px solid #1a1a1a;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
-    }
-
-    nav a {
-      font-family: Impact, 'Arial Narrow', sans-serif;
-      color: #888;
-      text-decoration: none;
-      margin: 0 18px;
-      font-size: 0.85em;
-      letter-spacing: 4px;
-      text-transform: uppercase;
-      transition: color 0.3s, text-shadow 0.3s;
-    }
-
-    nav a:hover {
-      color: #cc0000;
-      text-shadow: 0 0 8px rgba(200, 0, 0, 0.5);
-    }
 
     .content-grid {
       display: flex;
@@ -385,6 +359,41 @@
     }
     .sidebar > *:not(.sidebar-glove-wrap) { position: relative; z-index: 1; }
 
+    /* Separator lines drawn on the sidebar itself so they anchor at x=0 */
+    .sidebar::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 20px;
+      height: 169px;
+      background: repeating-linear-gradient(
+        to bottom,
+        rgba(200,25,15,0.75) 0px,
+        rgba(200,25,15,0.75) 1px,
+        transparent 1px,
+        transparent 24px
+      );
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Pearl decoration — same specificity as the z-index:1 rule but later, so it wins */
+    .sidebar .sidebar-pearl {
+      position: absolute;
+      top: 0;
+      bottom: -28px;
+      left: 0;
+      right: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image: url('img/pearl.png');
+      background-repeat: no-repeat;
+      background-position: bottom right;
+      background-size: auto 70%;
+      opacity: 0.36;
+    }
+
     .sidebar-box {
       border: none;
       background: none;
@@ -419,29 +428,6 @@
       background:
         linear-gradient(to bottom, rgba(0,0,0,0.9) 0px, rgba(0,0,0,0.9) 2px, transparent 2px, transparent calc(100% - 2px), rgba(0,0,0,0.9) calc(100% - 2px), rgba(0,0,0,0.9) 100%),
         linear-gradient(to right, rgba(237,9,5,0.7) 0%, rgba(210,15,10,0.55) 35%, rgba(160,10,8,0.3) 70%, transparent 100%);
-    }
-
-    /* Red streak separator on every row */
-    .sidebar-box li::after {
-      content: '';
-      position: absolute;
-      bottom: 0; left: 0; right: 0;
-      height: 1px;
-      background: linear-gradient(to right, rgba(200,25,15,0.7) 0%, rgba(170,20,12,0.5) 30%, rgba(120,12,8,0.25) 65%, transparent 100%);
-      pointer-events: none;
-    }
-    .sidebar-box li:first-child::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 1px;
-      background: linear-gradient(to right, rgba(200,25,15,0.7) 0%, rgba(170,20,12,0.5) 30%, rgba(120,12,8,0.25) 65%, transparent 100%);
-      pointer-events: none;
-    }
-
-    /* Brighter streak on cursor row */
-    .sidebar-box li.cursor::after {
-      background: linear-gradient(to right, rgba(230,30,15,0.85) 0%, rgba(200,25,12,0.6) 35%, rgba(140,15,10,0.3) 70%, transparent 100%);
     }
 
     /* Link base — wide extended sans, off-white */
@@ -479,23 +465,84 @@
     }
 
 
+    .sidebar-char {
+      margin-top: auto;
+      width: calc(100% + 20px);
+      margin-left: -20px;
+      position: relative;
+      overflow: hidden;
+    }
+    .sidebar-char img {
+      width: 100%;
+      display: block;
+      object-fit: cover;
+      object-position: top center;
+      max-height: 320px;
+    }
+    .sidebar-char::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 50%, rgba(100,150,230,0.07) 0%, rgba(60,100,200,0.03) 48%, transparent 74%);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .sidebar-char::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 80px;
+      background: linear-gradient(to bottom, transparent, #0d0d0d);
+      pointer-events: none;
+      z-index: 2;
+    }
+    .sidebar-char-frame {
+      display: block;
+      position: relative;
+      z-index: 1;
+      padding: 2px;
+      background: linear-gradient(
+        145deg,
+        rgba(242,250,255,0.97) 0%,
+        rgba(195,215,238,0.88) 15%,
+        rgba(118,142,172,0.80) 35%,
+        rgba(78,102,135,0.75) 50%,
+        rgba(148,172,205,0.85) 68%,
+        rgba(222,238,255,0.93) 85%,
+        rgba(125,150,185,0.82) 100%
+      );
+      box-shadow:
+        0 0 10px rgba(100,140,210,0.2),
+        0 4px 16px rgba(0,0,0,0.6);
+    }
+    .sidebar-char-frame::after {
+      content: '';
+      position: absolute;
+      inset: 2px;
+      box-shadow: inset 0 0 5px rgba(0,0,0,0.55);
+      pointer-events: none;
+      z-index: 3;
+    }
+
+
     .sidebar-logos {
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 14px;
       padding: 0 0 10px;
-      margin-top: auto;
       margin-left: -20px;
     }
     .sidebar-logos img {
       height: auto;
-      opacity: 0.55;
+      opacity: 0.85;
       filter: grayscale(0.3);
       transition: opacity 0.3s ease, filter 0.3s ease;
     }
     .sidebar-logos img:hover {
-      opacity: 0.85;
+      opacity: 1;
       filter: grayscale(0);
     }
     .sidebar-logos .logo-namco {
@@ -1631,14 +1678,6 @@
     </header>
     <div class="subtitle">The King of Iron Fist Tournament</div>
 
-    <nav>
-      <a href="#about">About</a>
-      <a href="#characters">Fighters</a>
-      <a href="#gameplay">Gameplay</a>
-      <a href="#soundtrack">Soundtrack</a>
-      <a href="#links">Links</a>
-    </nav>
-
     <div class="content-grid">
 
       <aside class="sidebar">
@@ -1646,6 +1685,8 @@
         <div class="sidebar-glove-wrap" aria-hidden="true">
           <img src="img/kazuya-glove.png" alt="">
         </div>
+
+        <div class="sidebar-pearl" aria-hidden="true"></div>
 
         <div class="sidebar-box">
           <h3>Navigate</h3>
@@ -1658,6 +1699,12 @@
             <li><a href="#why">Why Its the GOAT</a></li>
             <li><a href="#links">Links</a></li>
           </ul>
+        </div>
+
+        <div class="sidebar-char">
+          <div class="sidebar-char-frame">
+            <img src="img/lili_poster.jpeg" alt="Lili">
+          </div>
         </div>
 
         <div class="sidebar-logos">
@@ -2622,6 +2669,7 @@
           if (el) sections.push({ el: el, li: a.parentElement, a: a });
         }
       });
+      sections.sort(function(a, b) { return a.el.offsetTop - b.el.offsetTop; });
 
       function setCursor(li) {
         items.forEach(function(item) { item.classList.remove('cursor'); });
@@ -2629,11 +2677,18 @@
       }
 
       function getActiveByScroll() {
-        var scrollY = window.scrollY + window.innerHeight * 0.3;
+        var scrollY = window.scrollY + 80;
         var current = null;
-        sections.forEach(function(s) {
-          if (s.el.offsetTop <= scrollY) current = s;
-        });
+        for (var i = 0; i < sections.length; i++) {
+          var top = sections[i].el.offsetTop;
+          var bottom = sections[i + 1] ? sections[i + 1].el.offsetTop : Infinity;
+          if (scrollY >= top && scrollY < bottom) { current = sections[i]; break; }
+        }
+        if (!current) {
+          for (var j = 0; j < sections.length; j++) {
+            if (sections[j].el.offsetTop <= scrollY) current = sections[j];
+          }
+        }
         return current;
       }
 
