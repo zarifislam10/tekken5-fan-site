@@ -312,8 +312,9 @@
       align-self: flex-start;
       min-height: calc(100vh - 40px);
       z-index: 50;
-      border-right: 1px solid transparent;
-      border-image: linear-gradient(to bottom, transparent 0%, rgba(140,20,20,0.5) 30%, rgba(180,30,30,0.6) 50%, rgba(140,20,20,0.5) 70%, transparent 100%) 1;
+      border-right: 2px solid transparent;
+      border-image: linear-gradient(to bottom, transparent 0%, rgba(220,30,15,0.8) 25%, rgba(255,50,20,1) 50%, rgba(220,30,15,0.8) 75%, transparent 100%) 1;
+      box-shadow: inset -2px 0 12px rgba(210,30,15,0.5), inset -6px 0 24px rgba(190,20,10,0.2);
       padding-right: 20px;
       padding-top: 20px;
       margin-left: -40px;
@@ -387,11 +388,12 @@
       right: 0;
       z-index: 0;
       pointer-events: none;
-      background-image: url('img/pearl.png');
+      background-image: url('img/pearl-gold.png');
       background-repeat: no-repeat;
       background-position: bottom right;
       background-size: auto 70%;
-      opacity: 0.36;
+      opacity: 0.55;
+      mix-blend-mode: screen;
     }
 
     .sidebar-box {
