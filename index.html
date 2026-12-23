@@ -322,6 +322,7 @@
       margin-top: -20px;
       display: flex;
       flex-direction: column;
+      overflow: visible;
     }
     .sidebar-glove-wrap {
       position: absolute;
@@ -388,11 +389,11 @@
       right: 0;
       z-index: 0;
       pointer-events: none;
-      background-image: url('img/pearl-gold.png');
-      background-repeat: no-repeat;
-      background-position: bottom right;
-      background-size: auto 70%;
-      opacity: 0.55;
+      background-image: url('img/pearl-gold.png'), radial-gradient(ellipse at 85% 95%, rgba(60,20,140,0.45) 0%, rgba(30,10,100,0.2) 40%, transparent 70%);
+      background-repeat: no-repeat, no-repeat;
+      background-position: bottom right, bottom right;
+      background-size: auto 70%, 100% 60%;
+      opacity: 0.75;
       mix-blend-mode: screen;
     }
 
@@ -402,6 +403,8 @@
       padding: 0;
       margin-bottom: 20px;
       box-shadow: none;
+      position: relative;
+      z-index: 1;
     }
 
     .sidebar-box h3 {
@@ -472,9 +475,30 @@
       width: calc(100% + 20px);
       margin-left: -20px;
       position: relative;
-      overflow: hidden;
+      overflow: visible;
+      z-index: auto;
     }
-    .sidebar-char img {
+    .lightning-bolt {
+      position: absolute;
+      display: block;
+      height: auto;
+      pointer-events: none;
+      z-index: -1;
+    }
+    .lightning-large {
+      width: 270px;
+      left: -100px;
+      bottom: 155px;
+      opacity: 1;
+    }
+    .lightning-small {
+      width: 220px;
+      left: -35px;
+      bottom: 110px;
+      opacity: 0.85;
+      clip-path: inset(0 0 100px 0);
+    }
+    .sidebar-char img:not(.lightning-bolt) {
       width: 100%;
       display: block;
       object-fit: cover;
@@ -950,13 +974,11 @@
     a {
       color: #cc0000;
       text-decoration: none;
-      border-bottom: 1px solid transparent;
-      transition: border-color 0.3s, color 0.3s;
+      transition: color 0.3s;
     }
 
     a:hover {
       color: #ff3333;
-      border-bottom-color: #ff3333;
     }
 
     a:visited {
@@ -1704,6 +1726,8 @@
         </div>
 
         <div class="sidebar-char">
+          <img class="lightning-bolt lightning-large" src="img/lightning-crisp.webp" alt="" aria-hidden="true">
+          <img class="lightning-bolt lightning-small" src="img/lightning-crisp.webp" alt="" aria-hidden="true">
           <div class="sidebar-char-frame">
             <img src="img/lili_poster.jpeg" alt="Lili">
           </div>
