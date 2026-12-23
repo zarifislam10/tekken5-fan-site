@@ -345,7 +345,7 @@
         linear-gradient(to right, rgba(80,8,8,0.45) 0%, rgba(30,3,3,0.25) 50%, rgba(8,2,2,0.4) 100%);
       z-index: 1;
     }
-    .sidebar-glove-wrap img {
+    .sidebar-glove-wrap img:not(.sidebar-lightning-bg) {
       position: absolute;
       top: 2%;
       left: 15%;
@@ -381,6 +381,16 @@
     }
 
     /* Pearl decoration — same specificity as the z-index:1 rule but later, so it wins */
+    .sidebar-lightning-bg {
+      position: absolute;
+      bottom: -32px;
+      left: -279px;
+      width: 460px;
+      pointer-events: none;
+      z-index: 2;
+      opacity: 0.9;
+    }
+
     .sidebar .sidebar-pearl {
       position: absolute;
       top: 0;
@@ -476,6 +486,8 @@
       margin-left: -20px;
       position: relative;
       overflow: visible;
+    }
+    .sidebar > .sidebar-char {
       z-index: auto;
     }
     .lightning-bolt {
@@ -483,7 +495,7 @@
       display: block;
       height: auto;
       pointer-events: none;
-      z-index: -1;
+      z-index: 0;
     }
     .lightning-large {
       width: 270px;
@@ -498,7 +510,7 @@
       opacity: 0.85;
       clip-path: inset(0 0 100px 0);
     }
-    .sidebar-char img:not(.lightning-bolt) {
+    .sidebar-char img:not(.lightning-bolt):not(.sidebar-lightning-bg) {
       width: 100%;
       display: block;
       object-fit: cover;
@@ -1707,6 +1719,7 @@
       <aside class="sidebar">
 
         <div class="sidebar-glove-wrap" aria-hidden="true">
+          <img class="sidebar-lightning-bg" src="img/blue-fork.png" alt="" aria-hidden="true">
           <img src="img/kazuya-glove.png" alt="">
         </div>
 
