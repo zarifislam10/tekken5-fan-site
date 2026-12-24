@@ -832,91 +832,6 @@
       position: relative;
       display: inline-block;
     }
-    .logo-tooltip {
-      position: absolute;
-      left: calc(100% + 12px);
-      top: 50%;
-      transform: translateY(-50%) translateX(-12px);
-      opacity: 0;
-      pointer-events: none;
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
-      white-space: nowrap;
-      z-index: 200;
-      font-family: 'Rajdhani', 'Trebuchet MS', sans-serif;
-      box-shadow: 0 4px 20px rgba(0,0,0,0.75);
-    }
-    .logo-tooltip-frame {
-      position: absolute;
-      inset: -2px;
-      background: linear-gradient(135deg, rgba(220, 240, 255, 1) 0%, rgba(110, 190, 255, 1) 30%, rgba(60, 130, 240, 0.9) 70%, rgba(40, 90, 210, 0.85) 100%);
-      clip-path: polygon(20px 0%, 100% 0%, 100% 100%, 0% 100%, 0% 20px);
-      z-index: 0;
-      box-shadow: 0 0 10px rgba(80, 160, 255, 0.4);
-    }
-    .logo-tooltip-content {
-      position: relative;
-      z-index: 1;
-      background:
-        repeating-linear-gradient(to bottom, transparent 0px, transparent 3px, rgba(30, 80, 200, 0.06) 3px, rgba(30, 80, 200, 0.06) 4px),
-        radial-gradient(ellipse at 15% 0%, rgba(120, 190, 255, 0.22) 0%, transparent 55%),
-        linear-gradient(135deg, rgba(10, 40, 110, 0.55) 0%, transparent 55%),
-        rgba(3, 7, 22, 0.98);
-      clip-path: polygon(20px 0%, 100% 0%, 100% 100%, 0% 100%, 0% 20px);
-      padding: 13px 14px 10px 16px;
-      overflow: hidden;
-    }
-    .logo-tooltip-label {
-      font-size: 8px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 1.4px;
-      color: rgba(100, 185, 255, 1);
-      margin-bottom: 3px;
-      text-shadow: 0 0 8px rgba(80, 160, 255, 0.6);
-    }
-    .logo-tooltip-title {
-      font-size: 13px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      color: #ffffff;
-      line-height: 1.2;
-      text-shadow: 0 0 10px rgba(120, 190, 255, 0.5);
-    }
-    .logo-tooltip-detail {
-      font-size: 9px;
-      font-weight: 500;
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
-      color: rgba(140, 190, 255, 0.85);
-      margin-top: 4px;
-    }
-    @keyframes tooltipSweep {
-      0%   { left: -100%; }
-      100% { left: 120%; }
-    }
-    .logo-tooltip-content::after {
-      content: '';
-      position: absolute;
-      top: 0; bottom: 0;
-      left: -100%;
-      width: 40%;
-      background: linear-gradient(90deg, transparent, rgba(100, 180, 255, 0.18), transparent);
-      pointer-events: none;
-    }
-    .logo-item:hover .logo-tooltip-content::after {
-      animation: tooltipSweep 1.1s ease forwards;
-    }
-    .logo-item:hover .logo-tooltip {
-      transform: translateY(-50%) translateX(0);
-      opacity: 1;
-      box-shadow: 0 4px 24px rgba(0,0,0,0.85);
-    }
-    .logo-item:hover img {
-      filter: drop-shadow(0 0 8px rgba(80, 170, 255, 0.9)) drop-shadow(0 0 2px rgba(160, 220, 255, 1));
-      transform: scale(1.08);
-      transition: filter 0.2s ease, transform 0.2s ease;
-    }
     .logo-item img {
       transition: filter 0.2s ease, transform 0.2s ease;
     }
@@ -2086,39 +2001,15 @@
         </div>
 
         <div class="sidebar-logos">
-          <div class="logo-item">
+          <div class="logo-item" data-annot="namco" tabindex="0">
             <img src="img/logos/namco-logo.png" alt="Namco" class="logo-namco">
-            <div class="logo-tooltip">
-              <div class="logo-tooltip-frame"></div>
-              <div class="logo-tooltip-content">
-                <div class="logo-tooltip-label">Publisher / Developer</div>
-                <div class="logo-tooltip-title">Namco Ltd.</div>
-                <div class="logo-tooltip-detail">Est. 1955 · Tekken Series Creator</div>
-              </div>
-            </div>
           </div>
           <div class="logo-row">
-            <div class="logo-item">
+            <div class="logo-item" data-annot="esrb" tabindex="0">
               <img src="img/logos/teen-rating.png" alt="ESRB Teen Rating">
-              <div class="logo-tooltip">
-                <div class="logo-tooltip-frame"></div>
-                <div class="logo-tooltip-content">
-                  <div class="logo-tooltip-label">ESRB Rating</div>
-                  <div class="logo-tooltip-title">Rated T for Teen</div>
-                  <div class="logo-tooltip-detail">Violence · Suggestive Themes</div>
-                </div>
-              </div>
             </div>
-            <div class="logo-item">
+            <div class="logo-item" data-annot="ps2" tabindex="0">
               <img src="img/logos/ps2-logo.png" alt="PlayStation 2">
-              <div class="logo-tooltip">
-                <div class="logo-tooltip-frame"></div>
-                <div class="logo-tooltip-content">
-                  <div class="logo-tooltip-label">Platform</div>
-                  <div class="logo-tooltip-title">PlayStation 2</div>
-                  <div class="logo-tooltip-detail">2006 · 155M Units Sold</div>
-                </div>
-              </div>
             </div>
           </div>
         </div>
@@ -3656,6 +3547,341 @@
       var to = e.relatedTarget;
       if (to && to.closest && (to.closest('.sidebar-char-group') || to.closest('.lili-banner-clip'))) return;
       if (state === 'open') closeBanner();
+    });
+  })();
+  </script>
+
+  <script>
+  /* ── Logo annotation system ── */
+  (function () {
+    'use strict';
+    var ns  = 'http://www.w3.org/2000/svg';
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    var CFG = {
+      namco: {
+        title: 'NAMCO LTD.', sub: 'DEVELOPER · PUBLISHER',
+        accent: '#c03030', glow: 'rgba(160,20,20,0.5)',
+        hiCol: '#ff9898',  subCol: '#c08080',
+        hShort: 16, diag: 32, hLong: 82,
+      },
+      ps2: {
+        title: 'PLAYSTATION 2', sub: 'HOME CONSOLE RELEASE · 2005',
+        accent: '#1870c8', glow: 'rgba(18,100,200,0.5)',
+        hiCol: '#88ccff',  subCol: '#6888c0',
+        hShort: 16, diag: 35, hLong: 82,
+      },
+      esrb: {
+        title: 'RATED T FOR TEEN', sub: 'AGES 13+',
+        accent: '#9898b0', glow: 'rgba(140,140,170,0.4)',
+        hiCol: '#e8e8ff',  subCol: '#c8d8f0',
+        hShort: 2, diag: 36, hLong: 82,
+      },
+    };
+
+    /* ── Fixed SVG overlay ── */
+    var wrap = document.createElement('div');
+    wrap.style.cssText = 'position:fixed;top:0;left:0;width:0;height:0;pointer-events:none;z-index:9800;overflow:visible;';
+    document.body.appendChild(wrap);
+
+    var svg = document.createElementNS(ns, 'svg');
+    svg.setAttribute('width', '1'); svg.setAttribute('height', '1');
+    svg.setAttribute('overflow', 'visible');
+    svg.style.cssText = 'position:absolute;top:0;left:0;overflow:visible;';
+    wrap.appendChild(svg);
+
+    /* gradient factory */
+    var defs = document.createElementNS(ns, 'defs');
+    svg.appendChild(defs);
+
+    function mkGrad(id) {
+      var g = document.createElementNS(ns, 'linearGradient');
+      g.setAttribute('id', id); g.setAttribute('gradientUnits', 'userSpaceOnUse');
+      var stops = [[0,'1'],[65,'1'],[100,'0']].map(function(s) {
+        var el = document.createElementNS(ns, 'stop');
+        el.setAttribute('offset', s[0]+'%'); el.setAttribute('stop-opacity', s[1]);
+        g.appendChild(el); return el;
+      });
+      defs.appendChild(g);
+      return { el: g, stops: stops };
+    }
+
+    var gGlow = mkGrad('an-gg'), gMid = mkGrad('an-gm'),
+        gDark = mkGrad('an-gd'), gMain = mkGrad('an-gn'), gHigh = mkGrad('an-gh');
+
+    /* path factory */
+    var grp = document.createElementNS(ns, 'g');
+    svg.appendChild(grp);
+
+    function mkPath(sw, stroke, op) {
+      var p = document.createElementNS(ns, 'path');
+      p.setAttribute('fill','none'); p.setAttribute('stroke-width', sw);
+      p.setAttribute('stroke', stroke); p.setAttribute('stroke-linecap','butt');
+      p.setAttribute('stroke-linejoin','miter'); p.style.opacity = op;
+      grp.appendChild(p); return p;
+    }
+
+    var pGlow = mkPath(10,  'url(#an-gg)', '1');
+    var pMid  = mkPath(5,   'url(#an-gm)', '1');
+    var pDark = mkPath(2.4, 'url(#an-gd)', '1');
+    var pMain = mkPath(1.8, 'url(#an-gn)', '1');
+    var pHigh = mkPath(0.7, 'url(#an-gh)', '1');
+    var pSpec = mkPath(2.2, '#ffffff',     '0');
+
+    /* diamond */
+    var dmnd = document.createElementNS(ns, 'polygon');
+    dmnd.setAttribute('stroke-width', '0.8'); dmnd.style.opacity = '0';
+    grp.appendChild(dmnd);
+
+    /* text divs */
+    var TBASE = 'position:fixed;pointer-events:none;white-space:nowrap;z-index:9800;' +
+                'font-family:\'Rajdhani\',\'Trebuchet MS\',sans-serif;' +
+                'text-transform:uppercase;line-height:1;';
+    var tTitle = document.createElement('div');
+    tTitle.style.cssText = TBASE + 'font-size:11px;font-weight:700;letter-spacing:1.6px;color:#fff;' +
+                           'text-shadow:0 1px 5px rgba(0,0,0,0.9),0 0 10px rgba(0,0,0,0.7);opacity:0;';
+    var tSub = document.createElement('div');
+    tSub.style.cssText   = TBASE + 'font-size:8.5px;font-weight:600;letter-spacing:2px;' +
+                           'text-shadow:0 1px 6px rgba(0,0,0,1),0 0 14px rgba(0,0,0,0.95);opacity:0;';
+    document.body.appendChild(tTitle);
+    document.body.appendChild(tSub);
+
+    /* state */
+    var phase = 'hidden', activeId = null, nextId = null, hovId = null;
+    var rafId = null, t0 = null, pathLen = 0, exitStartDrawn = 0;
+    var ENTER = reduced ? 1 : 290, EXIT = reduced ? 1 : 150;
+    var SPEC = 14; /* specular window px */
+
+    function getCurrentDrawn() {
+      var da = pMain.style.strokeDasharray || '';
+      var parts = da.split(' ');
+      if (parts.length >= 2) return parseFloat(parts[0]) || 0;
+      var total = parseFloat(parts[0]) || 0;
+      if (total <= 0) return 0;
+      var offset = parseFloat(pMain.style.strokeDashoffset) || 0;
+      return Math.max(0, total - offset);
+    }
+
+    /* compute geometry */
+    function computeGeo(id) {
+      var item = document.querySelector('.logo-item[data-annot="'+id+'"]');
+      if (!item) return null;
+      var img = item.querySelector('img');
+      if (!img) return null;
+      var r = img.getBoundingClientRect();
+      var cfg = CFG[id];
+      var lx = r.right, ly = r.top + r.height * 0.5;
+      var hS = cfg.hShort, dg = cfg.diag, hL = cfg.hLong;
+
+      /* ESRB: dynamically ensure clearance over PS2 */
+      if (id === 'esrb') {
+        var pEl = document.querySelector('.logo-item[data-annot="ps2"] img');
+        if (pEl) {
+          var pr = pEl.getBoundingClientRect();
+          var needed = ly - pr.top + 14;
+          var avail  = pr.left - lx - hS;
+          if (avail < needed) { hS = 0; avail = pr.left - lx; }
+          if (avail < needed) dg = Math.max(dg, needed + 6);
+        }
+      }
+
+      var x1 = lx + hS;
+      var x2 = x1 + dg, y2 = ly - dg;
+      var x3 = x2 + hL;
+      if (y2 < 12) { y2 = 12; }
+      var d = 'M'+lx+','+ly+' H'+x1+' L'+x2+','+y2+' H'+x3;
+      var ds = 5;
+      var dpts = (lx-ds)+','+ly+' '+lx+','+(ly-ds)+' '+(lx+ds)+','+ly+' '+lx+','+(ly+ds);
+      return { d, dpts, lx, ly, x1, x2, y2, x3, cfg };
+    }
+
+    /* apply gradient colours + direction */
+    function applyColors(g) {
+      var cfg = g.cfg;
+      function setG(grad, col, op0, op65, op100) {
+        grad.el.setAttribute('x1', g.x2); grad.el.setAttribute('y1', g.y2);
+        grad.el.setAttribute('x2', g.x3); grad.el.setAttribute('y2', g.y2);
+        grad.stops[0].setAttribute('stop-color', col); grad.stops[0].setAttribute('stop-opacity', op0);
+        grad.stops[1].setAttribute('stop-color', col); grad.stops[1].setAttribute('stop-opacity', op65);
+        grad.stops[2].setAttribute('stop-color', col); grad.stops[2].setAttribute('stop-opacity', op100);
+      }
+      setG(gGlow, cfg.accent, '0.09', '0.09', '0');
+      setG(gMid,  cfg.accent, '0.22', '0.22', '0');
+      setG(gDark, '#120808',  '0.72', '0.72', '0');
+      setG(gMain, cfg.accent, '1',    '1',    '0');
+      setG(gHigh, cfg.hiCol,  '0.90', '0.90', '0');
+
+      dmnd.setAttribute('fill', cfg.accent);
+      dmnd.setAttribute('stroke', cfg.hiCol);
+      tTitle.style.color = '#ffffff';
+      tSub.style.color   = cfg.subCol;
+    }
+
+    /* dash helpers */
+    function dashEnter(offset) {
+      [pGlow,pMid,pDark,pMain,pHigh].forEach(function(p) {
+        p.style.strokeDasharray  = pathLen;
+        p.style.strokeDashoffset = offset;
+      });
+      /* specular: 14px window that travels with tip */
+      pSpec.style.strokeDasharray  = SPEC + ' ' + (pathLen - SPEC);
+      pSpec.style.strokeDashoffset = offset - SPEC;
+    }
+
+    function dashExit(drawn) {
+      var da = drawn + ' 99999';
+      [pGlow,pMid,pDark,pMain,pHigh].forEach(function(p) {
+        p.style.strokeDasharray  = da;
+        p.style.strokeDashoffset = '0';
+      });
+      pSpec.style.strokeDasharray = '0 99999';
+    }
+
+    /* text positioning */
+    function posText(g) {
+      tTitle.textContent = g.cfg.title;
+      tSub.textContent   = g.cfg.sub;
+      tTitle.style.left = (g.x2 + 5) + 'px';
+      tTitle.style.bottom = (window.innerHeight - g.y2 + 5) + 'px';
+      tTitle.style.top  = '';
+      tSub.style.left = (g.x2 + 5) + 'px';
+      tSub.style.top  = (g.y2 + 5) + 'px';
+      tSub.style.bottom = '';
+    }
+
+    /* enter */
+    function startEnter(id) {
+      if (rafId) cancelAnimationFrame(rafId);
+      activeId = id;
+      var g = computeGeo(id);
+      if (!g) return;
+
+      [pGlow,pMid,pDark,pMain,pHigh,pSpec].forEach(function(p) { p.setAttribute('d', g.d); });
+      pathLen = pMain.getTotalLength();
+
+      applyColors(g);
+      posText(g);
+
+      dashEnter(pathLen);
+      tTitle.style.transition = tSub.style.transition = '';
+      tTitle.style.opacity    = tSub.style.opacity    = '0';
+
+      dmnd.setAttribute('points', g.dpts);
+      dmnd.style.transition    = '';
+      dmnd.style.opacity       = '0';
+      dmnd.style.transform     = 'scale(0)';
+      dmnd.style.transformOrigin = g.lx+'px '+g.ly+'px';
+      pSpec.style.opacity = '0';
+
+      phase = 'entering'; t0 = performance.now();
+
+      requestAnimationFrame(function() {
+        dmnd.style.transition = 'opacity 55ms ease, transform 60ms cubic-bezier(0.34,1.56,0.64,1)';
+        dmnd.style.opacity    = '1';
+        dmnd.style.transform  = 'scale(1)';
+      });
+      rafId = requestAnimationFrame(tickEnter);
+    }
+
+    function tickEnter(now) {
+      if (phase !== 'entering') return;
+      var t  = Math.min((now - t0) / ENTER, 1);
+      var pT = Math.max(0, (t - 0.08) / 0.92);
+      var drawn = pT * pathLen;
+
+      dashEnter(pathLen - drawn);
+
+      if (pT > 0 && pT < 1) {
+        pSpec.style.opacity = String(0.80 * Math.sin(pT * Math.PI));
+      } else {
+        pSpec.style.opacity = '0';
+      }
+
+      if (t > 0.62) {
+        var tT = Math.min((t - 0.62) / 0.38, 1);
+        tTitle.style.opacity = tT;
+        tSub.style.opacity   = tT;
+      }
+
+      if (t < 1) { rafId = requestAnimationFrame(tickEnter); return; }
+      phase = 'visible';
+      pSpec.style.opacity = '0';
+      tTitle.style.opacity = tSub.style.opacity = '1';
+      dmnd.style.transition = 'opacity 500ms ease';
+      dmnd.style.opacity    = '0.65';
+    }
+
+    /* exit */
+    function startExit() {
+      if (rafId) cancelAnimationFrame(rafId);
+      exitStartDrawn = getCurrentDrawn();
+      if (exitStartDrawn <= 0) exitStartDrawn = pathLen;
+      phase = 'exiting'; t0 = performance.now();
+      tTitle.style.transition = tSub.style.transition = 'opacity 65ms ease';
+      tTitle.style.opacity    = tSub.style.opacity    = '0';
+      dmnd.style.transition   = 'opacity 70ms ease, transform 90ms ease';
+      dmnd.style.opacity      = '0';
+      dmnd.style.transform    = 'scale(0)';
+      pSpec.style.opacity     = '0';
+      dashExit(exitStartDrawn);
+      rafId = requestAnimationFrame(tickExit);
+    }
+
+    function tickExit(now) {
+      if (phase !== 'exiting') return;
+      var t = Math.min((now - t0) / EXIT, 1);
+      dashExit((1 - t) * exitStartDrawn);
+      if (t < 1) { rafId = requestAnimationFrame(tickExit); return; }
+      phase = 'hidden';
+      dashExit(0);
+      if (nextId !== null) { var id = nextId; nextId = null; startEnter(id); }
+    }
+
+    /* public show/hide */
+    function show(id) {
+      hovId = id;
+      if (phase === 'hidden') { startEnter(id); return; }
+      if (phase === 'entering' || phase === 'visible') {
+        if (activeId === id) return;
+        nextId = id; startExit(); return;
+      }
+      if (phase === 'exiting') { nextId = id; }
+    }
+
+    function hide(id) {
+      if (hovId === id) hovId = null;
+      if (hovId !== null) return;
+      if (phase === 'hidden' || phase === 'exiting') return;
+      nextId = null; startExit();
+    }
+
+    /* wire events */
+    document.querySelectorAll('.logo-item[data-annot]').forEach(function(item) {
+      var id  = item.dataset.annot;
+      var cfg = CFG[id];
+      var img = item.querySelector('img');
+
+      item.addEventListener('mouseenter', function() {
+        show(id);
+        if (img && cfg) {
+          img.style.filter    = 'drop-shadow(0 0 5px '+cfg.glow+') brightness(1.08)';
+          img.style.transform = 'scale(1.06)';
+        }
+      });
+      item.addEventListener('mouseleave', function() {
+        hide(id);
+        if (img) { img.style.filter = ''; img.style.transform = ''; }
+      });
+      item.addEventListener('focus', function() { show(id); });
+      item.addEventListener('blur',  function() { hide(id); });
+
+      /* touch: tap to reveal, auto-dismiss after 1.4s */
+      item.addEventListener('touchstart', function(e) {
+        e.preventDefault(); show(id);
+      }, { passive: false });
+      item.addEventListener('touchend', function() {
+        setTimeout(function() { hide(id); }, 1400);
+      });
     });
   })();
   </script>
