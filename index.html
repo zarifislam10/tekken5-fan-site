@@ -574,7 +574,7 @@
     .sidebar-char-frame {
       display: block;
       position: relative;
-      z-index: 1;
+      z-index: 3;
       padding: 2px;
       background: linear-gradient(
         145deg,
@@ -597,6 +597,77 @@
       box-shadow: inset 0 0 5px rgba(0,0,0,0.55);
       pointer-events: none;
       z-index: 3;
+    }
+
+    /* Poster unlock animation layer */
+    .poster-anim-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 10;
+    }
+    .poster-holo-wrap {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .poster-holo {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transform: translateX(-140%);
+      mix-blend-mode: screen;
+      background: linear-gradient(
+        112deg,
+        transparent 20%,
+        rgba(255, 248, 255, 0.07) 36%,
+        rgba(195, 215, 255, 0.14) 46%,
+        rgba(255, 200, 240, 0.09) 56%,
+        rgba(175, 238, 255, 0.07) 64%,
+        transparent 80%
+      );
+    }
+    .poster-border-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      z-index: 11;
+    }
+    .poster-flash {
+      position: absolute;
+      right: -9px;
+      top: 50%;
+      transform: translateY(-50%) scale(1);
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: white;
+      box-shadow:
+        0 0 0 2px rgba(255,255,255,0.90),
+        0 0 14px 6px rgba(255,255,255,0.80),
+        0 0 32px 14px rgba(255,120,210,0.75),
+        0 0 58px 22px rgba(200,0,120,0.40);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 12;
+    }
+    .poster-flare {
+      position: absolute;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      height: 3px;
+      width: 0;
+      background: linear-gradient(to right, rgba(255,255,255,0.95), rgba(255,160,232,0.6), rgba(210,60,160,0.2), transparent);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 12;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .poster-anim-layer { display: none; }
     }
 
     /* Lili sliding banner */
@@ -641,14 +712,15 @@
       width: 40%;
       display: block;
       cursor: grab;
+      z-index: 3;
       filter: saturate(1.18) hue-rotate(5deg) contrast(1.03);
     }
     .lili-3d-canvas:active { cursor: grabbing; }
-    .sidebar-char-group:hover .lili-banner-inner,
+    .sidebar-char-group.banner-visible .lili-banner-inner,
     .sidebar-char-group.banner-open .lili-banner-inner {
       transform: translateX(0);
     }
-    .sidebar-char-group:hover .lili-banner-clip,
+    .sidebar-char-group.banner-visible .lili-banner-clip,
     .sidebar-char-group.banner-open .lili-banner-clip {
       pointer-events: auto;
     }
@@ -669,6 +741,19 @@
         rgba(255, 40, 160, 0.07) 2px,
         rgba(255, 40, 160, 0.07) 3px
       );
+    }
+    /* Glow border overlay */
+    .lili-banner-inner::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+      box-shadow:
+        inset 0 0 70px rgba(220, 30, 90, 0.16),
+        inset 0  30px 50px rgba(255, 40, 100, 0.14),
+        inset 0 -30px 50px rgba(255, 40, 100, 0.14),
+        inset -30px 0 50px rgba(255, 40, 100, 0.14);
     }
     /* Film grain overlay */
     @keyframes grainShift {
@@ -1991,6 +2076,11 @@
             </div>
             <div class="sidebar-char-frame">
               <img src="img/lili_poster.jpeg" alt="Lili">
+              <div class="poster-anim-layer" aria-hidden="true">
+                <div class="poster-holo-wrap"><div class="poster-holo"></div></div>
+                <div class="poster-flash"></div>
+                <div class="poster-flare"></div>
+              </div>
             </div>
           </div>
         </div>
@@ -3213,14 +3303,8 @@
   window.addEventListener('liliBannerResize', syncSize, { passive: true });
   window.addEventListener('resize', syncSize, { passive: true });
 
-  let inited = false, sweptOnce = false;
+  let inited = false;
   group.addEventListener('mouseenter', () => {
-    if (!sweptOnce) {
-      sweptOnce = true;
-      const inner = document.querySelector('.lili-banner-inner');
-      inner.classList.add('sweep-active');
-      inner.addEventListener('animationend', () => inner.classList.remove('sweep-active'), { once: true });
-    }
     if (inited) return;
     inited = true;
     initThree();
@@ -3271,7 +3355,316 @@
   }
   </script>
 
+  <script>
+  (function () {
+    'use strict';
+    var group   = document.querySelector('.sidebar-char-group');
+    var frame   = document.querySelector('.sidebar-char-frame');
+    var clip    = document.querySelector('.lili-banner-clip');
+    var poster  = frame && frame.querySelector('img');
+    if (!group || !frame || !clip || !poster) return;
+
+    var layer   = frame.querySelector('.poster-anim-layer');
+    var holo    = frame.querySelector('.poster-holo');
+    var flash   = frame.querySelector('.poster-flash');
+    var flare   = frame.querySelector('.poster-flare');
+
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var DURATION = 450;
+
+    // Canvas renderer — built once on first hover
+    var cvs = null, ctx = null, cW = 0, cH = 0, dpr = 1;
+    var TOP_PTS, BOT_PTS, TOP_SEGS, BOT_SEGS, PATH_LEN = 0;
+
+    function buildCanvas() {
+      if (cvs) return;
+      dpr = window.devicePixelRatio || 1;
+      cW  = poster.offsetWidth;
+      cH  = poster.offsetHeight;
+      cvs = document.createElement('canvas');
+      cvs.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:11;opacity:1;mix-blend-mode:screen;';
+      cvs.width  = Math.round(cW * dpr);
+      cvs.height = Math.round(cH * dpr);
+      ctx = cvs.getContext('2d');
+      ctx.scale(dpr, dpr);
+      layer.insertBefore(cvs, flash);
+
+      // Waypoints in CSS px: both paths share total length H+W
+      TOP_PTS  = [[0, cH/2], [0, 0],  [cW, 0],  [cW, cH/2]];
+      BOT_PTS  = [[0, cH/2], [0, cH], [cW, cH], [cW, cH/2]];
+      function segsOf(pts) {
+        var s = [];
+        for (var i = 1; i < pts.length; i++) {
+          var dx = pts[i][0]-pts[i-1][0], dy = pts[i][1]-pts[i-1][1];
+          s.push(Math.sqrt(dx*dx+dy*dy));
+        }
+        return s;
+      }
+      TOP_SEGS = segsOf(TOP_PTS);
+      BOT_SEGS = segsOf(BOT_PTS);
+      PATH_LEN = TOP_SEGS.reduce(function(a,b){return a+b;}, 0);
+    }
+
+    function clearCanvas() {
+      if (ctx) ctx.clearRect(0, 0, cW, cH);
+      if (cvs) { cvs.style.transition = ''; cvs.style.opacity = '1'; }
+    }
+
+    function fadeCanvasOut(dur) {
+      if (!cvs) return;
+      cvs.style.transition = 'opacity ' + dur + 'ms ease';
+      cvs.style.opacity = '0';
+    }
+
+    // Returns [x,y] at distance d along pts/segs
+    function ptAt(pts, segs, d) {
+      var total = segs.reduce(function(a,b){return a+b;},0);
+      d = Math.max(0, Math.min(d, total));
+      var rem = d;
+      for (var i = 0; i < segs.length; i++) {
+        if (rem <= segs[i] || i === segs.length-1) {
+          var t = segs[i] > 0 ? Math.min(rem/segs[i], 1) : 0;
+          return [pts[i][0]+(pts[i+1][0]-pts[i][0])*t,
+                  pts[i][1]+(pts[i+1][1]-pts[i][1])*t];
+        }
+        rem -= segs[i];
+      }
+      return pts[pts.length-1].slice();
+    }
+
+    // Sets up a ctx sub-path from startD to endD. Returns false if degenerate.
+    function buildSeg(pts, segs, startD, endD) {
+      var total = segs.reduce(function(a,b){return a+b;},0);
+      endD = Math.min(endD, total);
+      if (endD <= startD) return false;
+      var sp = ptAt(pts, segs, startD);
+      ctx.beginPath();
+      ctx.moveTo(sp[0], sp[1]);
+      var cum = 0;
+      for (var i = 0; i < segs.length; i++) {
+        var sS = cum, sE = cum + segs[i];
+        if (sE <= startD) { cum += segs[i]; continue; }
+        if (sS >= endD)   break;
+        var drawTo = Math.min(endD, sE);
+        var t = segs[i] > 0 ? (drawTo - sS) / segs[i] : 1;
+        ctx.lineTo(pts[i][0]+(pts[i+1][0]-pts[i][0])*t,
+                   pts[i][1]+(pts[i+1][1]-pts[i][1])*t);
+        cum += segs[i];
+      }
+      return true;
+    }
+
+    // Strokes the current ctx path with layered plasma-metallic passes.
+    // `a` = alpha multiplier; `fk` = flicker multiplier for corona + plasma layers.
+    function strokeLayers(a, fk) {
+      if (fk === undefined) fk = 1;
+      ctx.lineCap  = 'butt';
+      ctx.lineJoin = 'miter';
+      ctx.miterLimit = 12;
+      // Wide outer corona — ionized air field, flickers with current surges
+      ctx.globalAlpha = 0.09 * a * fk;  ctx.strokeStyle = '#880060';  ctx.lineWidth = 28;   ctx.stroke();
+      // Mid energy halo — flickers
+      ctx.globalAlpha = 0.20 * a * fk;  ctx.strokeStyle = '#cc1878';  ctx.lineWidth = 16;   ctx.stroke();
+      // Inner heat glow — stable
+      ctx.globalAlpha = 0.44 * a;        ctx.strokeStyle = '#d42870';  ctx.lineWidth = 9.0;  ctx.stroke();
+      // Dark wine edge — dimensional depth
+      ctx.globalAlpha = 0.80 * a;        ctx.strokeStyle = '#5c0530';  ctx.lineWidth = 5.2;  ctx.stroke();
+      // Raspberry metallic body
+      ctx.globalAlpha = 1.0  * a;        ctx.strokeStyle = '#bc1550';  ctx.lineWidth = 3.6;  ctx.stroke();
+      // Pearlescent pink highlight
+      ctx.globalAlpha = 0.86 * a;        ctx.strokeStyle = '#ee80c0';  ctx.lineWidth = 2.0;  ctx.stroke();
+      // Hot core — near-white warm
+      ctx.globalAlpha = 0.76 * a;        ctx.strokeStyle = '#ffd8f0';  ctx.lineWidth = 1.1;  ctx.stroke();
+      // Plasma discharge channel — cool cyan-white, the electrical core, flickers
+      ctx.globalAlpha = 0.62 * a * fk;   ctx.strokeStyle = '#ccf0ff';  ctx.lineWidth = 0.5;  ctx.stroke();
+    }
+
+    var TRAIL = 108; // length of active tip zone in px
+
+    function drawAnimFrame(drawn) {
+      if (!ctx) return;
+      ctx.clearRect(0, 0, cW, cH);
+
+      // Beat oscillation: product of two sines at incommensurate frequencies
+      // creates aperiodic surges — organic electrical current, not random noise
+      var nowMs = performance.now();
+      var fk = 0.72 + 0.28 * (0.5 + 0.5*Math.sin(nowMs*0.081)) * (0.5 + 0.5*Math.abs(Math.sin(nowMs*0.0237)));
+
+      var pulse   = 0.88 + 0.12 * Math.sin(drawn * 0.075);
+      var tailEnd = Math.max(0, drawn - TRAIL);
+
+      [[TOP_PTS, TOP_SEGS], [BOT_PTS, BOT_SEGS]].forEach(function(pr) {
+        var pts = pr[0], segs = pr[1];
+
+        // Settled trail — cooled, dim; faint slow flicker like residual current
+        if (tailEnd > 0 && buildSeg(pts, segs, 0, tailEnd))
+          strokeLayers(0.46 * pulse, 0.55);
+
+        // Active tip zone — full energy with live flicker
+        if (buildSeg(pts, segs, tailEnd, drawn))
+          strokeLayers(1.0 * pulse, fk);
+
+        // Leading plasma front — cyan-white discharge edge, last 20px
+        var tipS = Math.max(0, drawn - 20);
+        if (buildSeg(pts, segs, tipS, drawn)) {
+          ctx.globalAlpha = 0.84 * fk;
+          ctx.strokeStyle = '#d8f4ff';
+          ctx.lineWidth   = 2.2;
+          ctx.stroke();
+          ctx.globalAlpha = 0.96 * fk;
+          ctx.strokeStyle = '#ffffff';
+          ctx.lineWidth   = 1.0;
+          ctx.stroke();
+        }
+      });
+
+      // Corner glints — burst as tip rounds each corner
+      var cD1 = cH/2, cD2 = cH/2 + cW;
+      [cD1, cD2].forEach(function(cd) {
+        if (cd > drawn || drawn - cd > 38) return;
+        var gStr = 1 - Math.abs(drawn - cd) / 38;
+        [[TOP_PTS, TOP_SEGS], [BOT_PTS, BOT_SEGS]].forEach(function(pr) {
+          var cp = ptAt(pr[0], pr[1], cd);
+          // Warm outer flash
+          var gr1 = ctx.createRadialGradient(cp[0], cp[1], 0, cp[0], cp[1], 26);
+          gr1.addColorStop(0,    'rgba(255,235,255,1.0)');
+          gr1.addColorStop(0.25, 'rgba(240,100,180,0.75)');
+          gr1.addColorStop(0.65, 'rgba(170,10,80,0.25)');
+          gr1.addColorStop(1,    'rgba(100,0,50,0)');
+          ctx.beginPath(); ctx.arc(cp[0], cp[1], 26, 0, Math.PI*2);
+          ctx.globalAlpha = gStr * 0.80; ctx.fillStyle = gr1; ctx.fill();
+          // Cool cyan arc-point — plasma discharge at corner
+          var gr2 = ctx.createRadialGradient(cp[0], cp[1], 0, cp[0], cp[1], 9);
+          gr2.addColorStop(0, 'rgba(210,248,255,0.95)');
+          gr2.addColorStop(1, 'rgba(180,220,255,0)');
+          ctx.beginPath(); ctx.arc(cp[0], cp[1], 9, 0, Math.PI*2);
+          ctx.globalAlpha = gStr * 0.70; ctx.fillStyle = gr2; ctx.fill();
+        });
+      });
+
+      ctx.globalAlpha = 1;
+    }
+
+    function drawRestingFrame() {
+      if (!ctx) return;
+      ctx.clearRect(0, 0, cW, cH);
+      [[TOP_PTS, TOP_SEGS], [BOT_PTS, BOT_SEGS]].forEach(function(pr) {
+        if (buildSeg(pr[0], pr[1], 0, PATH_LEN)) strokeLayers(1.0, 0.65);
+      });
+      ctx.globalAlpha = 1;
+    }
+
+    // State machine
+    var state = 'idle'; // idle | animating | open
+    var rafId = null, t0 = null;
+
+    function tick(now) {
+      if (state !== 'animating') return;
+      var t = Math.min((now - t0) / DURATION, 1);
+      drawAnimFrame(t * PATH_LEN);
+      if (t < 1) {
+        rafId = requestAnimationFrame(tick);
+      } else {
+        onCollision();
+      }
+    }
+
+    function onCollision() {
+      // Flash — appear instantly, hold for 80ms at full brightness, then burst outward
+      flash.style.transition = 'none';
+      flash.style.opacity = '1'; flash.style.transform = 'translateY(-50%) scale(1)';
+      setTimeout(function() {
+        flash.style.transition = 'opacity 240ms ease-out, transform 280ms ease-out';
+        flash.style.opacity = '0'; flash.style.transform = 'translateY(-50%) scale(4.2)';
+      }, 50);
+      // Lens flare — shoot out after hold, linger and fade slowly
+      flare.style.transition = 'none';
+      flare.style.opacity = '1'; flare.style.width = '0';
+      setTimeout(function() {
+        flare.style.transition = 'width 120ms ease-out, opacity 260ms ease-out 80ms';
+        flare.style.width = '130px';
+        flare.style.opacity = '0';
+      }, 40);
+      // Open banner immediately
+      group.classList.add('banner-visible');
+      state = 'open';
+      drawRestingFrame();
+      if (cvs) { cvs.style.transition = 'opacity 400ms ease'; cvs.style.opacity = '0.45'; }
+      holo.style.transition = 'opacity 250ms ease';
+      holo.style.opacity = '0';
+    }
+
+    function startAnim() {
+      buildCanvas();
+      clearCanvas();
+      // Holo sweep
+      holo.style.transition = 'none';
+      holo.style.opacity = '1';
+      holo.style.transform = 'translateX(-140%)';
+      requestAnimationFrame(function() {
+        holo.style.transition = 'transform ' + DURATION + 'ms linear';
+        holo.style.transform = 'translateX(140%)';
+      });
+      state = 'animating';
+      t0 = performance.now();
+      if (rafId) cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(tick);
+    }
+
+    function cancelAnim() {
+      if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+      state = 'idle';
+      holo.style.transition = 'opacity 220ms ease';
+      holo.style.opacity = '0';
+      fadeCanvasOut(220);
+      setTimeout(function() {
+        holo.style.transform = 'translateX(-140%)';
+        holo.style.transition = '';
+        clearCanvas();
+      }, 240);
+    }
+
+    function closeBanner() {
+      group.classList.remove('banner-visible');
+      state = 'idle';
+      fadeCanvasOut(350);
+      setTimeout(function() { clearCanvas(); }, 380);
+    }
+
+    // ---- Events ----
+    group.addEventListener('mouseenter', function() {
+      if (group.classList.contains('banner-open')) return;
+      if (reduced) {
+        if (state === 'idle') { group.classList.add('banner-visible'); state = 'open'; }
+        return;
+      }
+      if (state === 'idle') startAnim();
+    });
+
+    group.addEventListener('mouseleave', function(e) {
+      var to = e.relatedTarget;
+      if (to && to.closest && to.closest('.lili-banner-clip')) return;
+      if (state === 'animating') cancelAnim();
+      else if (state === 'open') closeBanner();
+    });
+
+    clip.addEventListener('mouseenter', function() {
+      // cursor moved from poster to open banner — stay in zone
+    });
+
+    clip.addEventListener('mouseleave', function(e) {
+      var to = e.relatedTarget;
+      if (to && to.closest && (to.closest('.sidebar-char-group') || to.closest('.lili-banner-clip'))) return;
+      if (state === 'open') closeBanner();
+    });
+  })();
+  </script>
+
   <svg style="position:absolute;width:0;height:0;" aria-hidden="true">
+    <filter id="elec-glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="3.5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
     <filter id="filmGrain" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="linearRGB">
       <feTurbulence type="fractalNoise" baseFrequency="0.92" numOctaves="4" stitchTiles="stitch"/>
     </filter>
