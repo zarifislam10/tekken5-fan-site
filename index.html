@@ -538,6 +538,26 @@
       bottom: 155px;
       opacity: 1;
     }
+    .sidebar > .nav-corner-glow {
+      position: absolute;
+      width: 90px;
+      height: 90px;
+      left: 83%;
+      bottom: -2%;
+      transform: translate(-50%, 50%);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 0 !important;
+      background: radial-gradient(circle at center,
+        rgba(220, 248, 255, 1.00) 0%,
+        rgba(150, 215, 255, 0.75) 22%,
+        rgba(80,  160, 255, 0.35) 52%,
+        transparent 80%
+      );
+      -webkit-mask-image: linear-gradient(to right, black 60%, transparent 86%);
+      mask-image: linear-gradient(to right, black 60%, transparent 86%);
+      opacity: 0.55;
+    }
     .lightning-small {
       width: 220px;
       left: -35px;
@@ -647,9 +667,9 @@
       background: white;
       box-shadow:
         0 0 0 2px rgba(255,255,255,0.90),
-        0 0 14px 6px rgba(255,255,255,0.80),
-        0 0 32px 14px rgba(255,120,210,0.75),
-        0 0 58px 22px rgba(200,0,120,0.40);
+        0 0 14px 6px rgba(220,240,255,0.80),
+        0 0 32px 14px rgba(140,190,230,0.70),
+        0 0 58px 22px rgba(60,110,160,0.35);
       opacity: 0;
       pointer-events: none;
       z-index: 12;
@@ -1962,6 +1982,7 @@
           <img src="img/kazuya-glove.png" alt="">
         </div>
 
+        <div class="nav-corner-glow" aria-hidden="true"></div>
         <div class="sidebar-pearl" aria-hidden="true"></div>
 
         <div class="sidebar-box">
@@ -3352,22 +3373,22 @@
       ctx.lineCap  = 'butt';
       ctx.lineJoin = 'miter';
       ctx.miterLimit = 12;
-      // Wide outer corona — ionized air field, flickers with current surges
-      ctx.globalAlpha = 0.09 * a * fk;  ctx.strokeStyle = '#880060';  ctx.lineWidth = 28;   ctx.stroke();
-      // Mid energy halo — flickers
-      ctx.globalAlpha = 0.20 * a * fk;  ctx.strokeStyle = '#cc1878';  ctx.lineWidth = 16;   ctx.stroke();
-      // Inner heat glow — stable
-      ctx.globalAlpha = 0.44 * a;        ctx.strokeStyle = '#d42870';  ctx.lineWidth = 9.0;  ctx.stroke();
-      // Dark wine edge — dimensional depth
-      ctx.globalAlpha = 0.80 * a;        ctx.strokeStyle = '#5c0530';  ctx.lineWidth = 5.2;  ctx.stroke();
-      // Raspberry metallic body
-      ctx.globalAlpha = 1.0  * a;        ctx.strokeStyle = '#bc1550';  ctx.lineWidth = 3.6;  ctx.stroke();
-      // Pearlescent pink highlight
-      ctx.globalAlpha = 0.86 * a;        ctx.strokeStyle = '#ee80c0';  ctx.lineWidth = 2.0;  ctx.stroke();
-      // Hot core — near-white warm
-      ctx.globalAlpha = 0.76 * a;        ctx.strokeStyle = '#ffd8f0';  ctx.lineWidth = 1.1;  ctx.stroke();
-      // Plasma discharge channel — cool cyan-white, the electrical core, flickers
-      ctx.globalAlpha = 0.62 * a * fk;   ctx.strokeStyle = '#ccf0ff';  ctx.lineWidth = 0.5;  ctx.stroke();
+      // Wide outer corona — cold steel aura, flickers
+      ctx.globalAlpha = 0.08 * a * fk;  ctx.strokeStyle = '#102030';  ctx.lineWidth = 28;   ctx.stroke();
+      // Mid steel halo — flickers
+      ctx.globalAlpha = 0.18 * a * fk;  ctx.strokeStyle = '#283c50';  ctx.lineWidth = 16;   ctx.stroke();
+      // Inner steel glow — stable
+      ctx.globalAlpha = 0.42 * a;        ctx.strokeStyle = '#4a5e70';  ctx.lineWidth = 9.0;  ctx.stroke();
+      // Dark charcoal edge — dimensional shadow
+      ctx.globalAlpha = 0.82 * a;        ctx.strokeStyle = '#0c1620';  ctx.lineWidth = 5.2;  ctx.stroke();
+      // Steel body
+      ctx.globalAlpha = 1.0  * a;        ctx.strokeStyle = '#6e8090';  ctx.lineWidth = 3.6;  ctx.stroke();
+      // Bright silver bevel highlight
+      ctx.globalAlpha = 0.88 * a;        ctx.strokeStyle = '#b0c8dc';  ctx.lineWidth = 2.0;  ctx.stroke();
+      // Hot specular — near-white cool
+      ctx.globalAlpha = 0.78 * a;        ctx.strokeStyle = '#dceeff';  ctx.lineWidth = 1.1;  ctx.stroke();
+      // Electrical core — icy white, flickers
+      ctx.globalAlpha = 0.65 * a * fk;   ctx.strokeStyle = '#eef6ff';  ctx.lineWidth = 0.5;  ctx.stroke();
     }
 
     var TRAIL = 108; // length of active tip zone in px
@@ -3416,17 +3437,17 @@
         var gStr = 1 - Math.abs(drawn - cd) / 38;
         [[TOP_PTS, TOP_SEGS], [BOT_PTS, BOT_SEGS]].forEach(function(pr) {
           var cp = ptAt(pr[0], pr[1], cd);
-          // Warm outer flash
+          // Steel outer flash
           var gr1 = ctx.createRadialGradient(cp[0], cp[1], 0, cp[0], cp[1], 26);
-          gr1.addColorStop(0,    'rgba(255,235,255,1.0)');
-          gr1.addColorStop(0.25, 'rgba(240,100,180,0.75)');
-          gr1.addColorStop(0.65, 'rgba(170,10,80,0.25)');
-          gr1.addColorStop(1,    'rgba(100,0,50,0)');
+          gr1.addColorStop(0,    'rgba(240,248,255,1.0)');
+          gr1.addColorStop(0.25, 'rgba(160,200,230,0.70)');
+          gr1.addColorStop(0.65, 'rgba(60,100,140,0.22)');
+          gr1.addColorStop(1,    'rgba(10,30,50,0)');
           ctx.beginPath(); ctx.arc(cp[0], cp[1], 26, 0, Math.PI*2);
           ctx.globalAlpha = gStr * 0.80; ctx.fillStyle = gr1; ctx.fill();
-          // Cool cyan arc-point — plasma discharge at corner
+          // Icy white arc-point — specular discharge at corner
           var gr2 = ctx.createRadialGradient(cp[0], cp[1], 0, cp[0], cp[1], 9);
-          gr2.addColorStop(0, 'rgba(210,248,255,0.95)');
+          gr2.addColorStop(0, 'rgba(230,245,255,0.95)');
           gr2.addColorStop(1, 'rgba(180,220,255,0)');
           ctx.beginPath(); ctx.arc(cp[0], cp[1], 9, 0, Math.PI*2);
           ctx.globalAlpha = gStr * 0.70; ctx.fillStyle = gr2; ctx.fill();
@@ -3465,17 +3486,17 @@
       flash.style.transition = 'none';
       flash.style.opacity = '1'; flash.style.transform = 'translateY(-50%) scale(1)';
       setTimeout(function() {
-        flash.style.transition = 'opacity 240ms ease-out, transform 280ms ease-out';
+        flash.style.transition = 'opacity 420ms ease-out, transform 480ms ease-out';
         flash.style.opacity = '0'; flash.style.transform = 'translateY(-50%) scale(4.2)';
-      }, 50);
+      }, 80);
       // Lens flare — shoot out after hold, linger and fade slowly
       flare.style.transition = 'none';
       flare.style.opacity = '1'; flare.style.width = '0';
       setTimeout(function() {
-        flare.style.transition = 'width 120ms ease-out, opacity 260ms ease-out 80ms';
+        flare.style.transition = 'width 180ms ease-out, opacity 420ms ease-out 100ms';
         flare.style.width = '130px';
         flare.style.opacity = '0';
-      }, 40);
+      }, 60);
       // Open banner immediately
       group.classList.add('banner-visible');
       state = 'open';
@@ -3883,6 +3904,201 @@
         setTimeout(function() { hide(id); }, 1400);
       });
     });
+
+    /* dismiss if user clicks outside any logo-item or scrolls away */
+    function forceHide() {
+      hovId = null;
+      if (phase !== 'hidden' && phase !== 'exiting') { nextId = null; startExit(); }
+    }
+    document.addEventListener('click', function(e) {
+      if (!e.target.closest('.logo-item[data-annot]')) forceHide();
+    });
+    document.addEventListener('scroll', forceHide, { passive: true, capture: true });
+  })();
+  </script>
+
+  <script>
+  /* ── Sidebar lightning electrical system ──────────────────────────────── */
+  (function () {
+    'use strict';
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    var sidebar = document.querySelector('aside.sidebar');
+    if (!sidebar) return;
+
+    /* ── bolt elements ──────────────────────────────────────────────────── */
+    var boltBg    = document.querySelector('.sidebar-glove-wrap .sidebar-lightning-bg');
+    var boltLarge = document.querySelector('.lightning-large');
+    var boltSmall = document.querySelector('.lightning-small');
+    var bolts = [];
+    if (boltBg)    bolts.push({ name: 'bg',    el: boltBg });
+    if (boltLarge) bolts.push({ name: 'large', el: boltLarge });
+    if (boltSmall) bolts.push({ name: 'small', el: boltSmall });
+    if (!bolts.length) return;
+
+    /* ── nav-corner-glow — controlled directly, synced to 'small' bolt ──── */
+    var navGlow = sidebar.querySelector('.nav-corner-glow');
+
+    /* ── filter states — 5 functions each for smooth CSS transitions ────── */
+    var F = {
+      base: 'drop-shadow(0 0 2px rgba(100,180,255,.6)) drop-shadow(0 0 8px rgba(40,120,255,.3)) drop-shadow(0 0 0px transparent) brightness(.9) saturate(1.1)',
+      dim:  'drop-shadow(0 0 1px rgba(60,120,200,.3)) drop-shadow(0 0 2px rgba(30,90,180,.2)) drop-shadow(0 0 0px transparent) brightness(.55) saturate(.7)',
+      peak: 'drop-shadow(0 0 2px rgba(255,255,255,1)) drop-shadow(0 0 12px rgba(160,220,255,.95)) drop-shadow(0 0 28px rgba(80,160,255,.65)) brightness(1.9) saturate(1.8)',
+      ret:  'drop-shadow(0 0 3px rgba(255,255,255,1)) drop-shadow(0 0 15px rgba(200,235,255,1)) drop-shadow(0 0 32px rgba(60,140,255,.8)) brightness(2.2) saturate(2.0)'
+    };
+
+    /* ── helpers ────────────────────────────────────────────────────────── */
+    function rand(a, b) { return a + Math.random() * (b - a); }
+
+    function sRect(el) {
+      var sr = sidebar.getBoundingClientRect(), er = el.getBoundingClientRect();
+      return { x: er.left - sr.left, y: er.top - sr.top, w: er.width, h: er.height };
+    }
+
+    /* ── local spill — tiny ambient blue tinge, 10% environmental ───────── */
+    function flashSpill(el) {
+      var r  = sRect(el);
+      var cx = Math.max(10, Math.min(r.x + r.w * 0.4, sidebar.offsetWidth - 10));
+      var cy = r.y + r.h * 0.5;
+      var sp = document.createElement('div');
+      sp.setAttribute('aria-hidden', 'true');
+      sp.style.cssText = [
+        'position:absolute',
+        'width:120px', 'height:120px',
+        'left:' + Math.round(cx - 60) + 'px',
+        'top:'  + Math.round(cy - 60) + 'px',
+        'border-radius:50%',
+        'mix-blend-mode:screen',
+        'pointer-events:none',
+        'z-index:3',
+        'opacity:0.28',
+        'background:radial-gradient(circle at center,' +
+          'rgba(140,210,255,.55) 0%,' +
+          'rgba(80,155,255,.30) 40%,' +
+          'transparent 75%)'
+      ].join(';');
+      sidebar.appendChild(sp);
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () {
+          sp.style.transition = 'opacity 650ms cubic-bezier(.04,0,.18,1)';
+          sp.style.opacity = '0';
+          setTimeout(function () { if (sp.parentNode) sp.parentNode.removeChild(sp); }, 700);
+        });
+      });
+    }
+
+    /* ── nav-corner-glow sync — third bolt ('small') only ───────────────── */
+    var ngTimers = [];
+    function fireNavGlow() {
+      if (!navGlow) return;
+      ngTimers.forEach(clearTimeout); ngTimers = [];
+      /* electricity arrives → glow starts intensifying */
+      navGlow.style.transition = 'opacity 75ms ease-out';
+      navGlow.style.opacity = '0.88';
+      /* return stroke → reach peak */
+      ngTimers.push(setTimeout(function () {
+        navGlow.style.transition = 'opacity 55ms ease-out';
+        navGlow.style.opacity = '1.0';
+      }, 75));
+      /* dissipate over 850ms back to resting */
+      ngTimers.push(setTimeout(function () {
+        navGlow.style.transition = 'opacity 850ms cubic-bezier(.04,0,.18,1)';
+        navGlow.style.opacity = '0.55';
+      }, 130));
+    }
+
+    /* ── bolt animation state machine ───────────────────────────────────── */
+    var active = false;
+    var timers = [];
+    function clr() { timers.forEach(clearTimeout); timers = []; }
+    function setF(el, ms, filt) {
+      el.style.transition = ms ? 'filter ' + ms + 'ms ease-out' : 'none';
+      el.style.filter = filt;
+    }
+
+    function fire(bolt) {
+      if (active) return;
+      active = true;
+      clr();
+      var el       = bolt.el;
+      var isSmall  = bolt.name === 'small';
+      var doFlicker = Math.random() < 0.35;
+
+      /* 1 — pre-dim (instant, avoids 4→5 filter-fn count mismatch) */
+      setF(el, null, F.dim);
+
+      /* 2 — discharge peak */
+      timers.push(setTimeout(function () {
+        setF(el, 55, F.peak);
+        flashSpill(el);
+      }, 110));
+
+      /* 3 — return stroke; navGlow fires here for small bolt only */
+      timers.push(setTimeout(function () {
+        setF(el, 65, F.ret);
+        if (isSmall) fireNavGlow();
+      }, 185));
+
+      /* 4 — begin decay back to base */
+      timers.push(setTimeout(function () {
+        setF(el, 900, F.base);
+      }, 265));
+
+      /* 5 — optional secondary flicker */
+      if (doFlicker) {
+        var fo = Math.round(rand(380, 520));
+        timers.push(setTimeout(function () {
+          setF(el, 35, F.peak);
+          flashSpill(el);
+        }, fo));
+        timers.push(setTimeout(function () {
+          setF(el, 700, F.base);
+        }, fo + 95));
+      }
+
+      /* 6 — cleanup */
+      var cleanAt = doFlicker ? rand(380, 520) + 850 : 1200;
+      timers.push(setTimeout(function () {
+        el.style.transition = '';
+        el.style.filter = '';
+        active = false;
+      }, cleanAt));
+    }
+
+    /* ── scheduler ──────────────────────────────────────────────────────── */
+    var firstFire = true, schedTimer;
+    function scheduleNext() {
+      var delay = firstFire ? rand(1200, 2000) : rand(5000, 10000);
+      firstFire = false;
+      schedTimer = setTimeout(function () {
+        fire(bolts[Math.floor(Math.random() * bolts.length)]);
+        scheduleNext();
+      }, delay);
+    }
+    scheduleNext();
+
+    /* ── debug — testLightning('bg'|'large'|'small') in browser console ─── */
+    window.testLightning = function (name) {
+      var b = bolts[0];
+      if (name) for (var i = 0; i < bolts.length; i++) { if (bolts[i].name === name) { b = bolts[i]; break; } }
+      active = false;
+      fire(b);
+      return 'firing: ' + b.name;
+    };
+
+    /* ── page visibility ────────────────────────────────────────────────── */
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) {
+        clearTimeout(schedTimer); clr();
+        bolts.forEach(function (b) { b.el.style.transition = ''; b.el.style.filter = ''; });
+        if (navGlow) { navGlow.style.transition = ''; navGlow.style.opacity = '0.55'; }
+        active = false;
+      } else {
+        firstFire = true; scheduleNext();
+      }
+    });
+
+
   })();
   </script>
 
